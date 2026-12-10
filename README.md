@@ -1,6 +1,7 @@
 # RNAmel
 
 <!-- badges: start -->
+[![Article: BMC Bioinformatics](https://img.shields.io/badge/BMC%20Bioinformatics-10.1186%2Fs12859--026--06710--x-blue)](https://doi.org/10.1186/s12859-026-06710-x)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21493110.svg)](https://doi.org/10.5281/zenodo.21493110)
 [![R-CMD-check](https://github.com/KmBioChemo/RNAmel/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/KmBioChemo/RNAmel/actions/workflows/R-CMD-check.yaml)
 [![pkgdown](https://github.com/KmBioChemo/RNAmel/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/KmBioChemo/RNAmel/actions/workflows/pkgdown.yaml)
@@ -373,6 +374,19 @@ devtools::load_all()
 devtools::test()
 devtools::check()
 ```
+
+## Citation
+
+If you use RNAmel, please cite the article:
+
+> Matmat K, Pfanner T, Silveira RP, Wymann MP. RNA modular expression
+> laboratory (RNAmel): an integrated R/Shiny platform for reproducible bulk
+> RNA-seq analysis and interpretation. *BMC Bioinformatics* (2026).
+> <https://doi.org/10.1186/s12859-026-06710-x> (advance publication)
+
+To cite the exact software release you used, also cite the archived version on
+Zenodo (<https://doi.org/10.5281/zenodo.21493110>). Both entries are available
+from R with `citation("RNAmel")`, and from GitHub's "Cite this repository" button.
 
 ## License
 
