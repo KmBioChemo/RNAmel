@@ -46,3 +46,22 @@ identifiers:
     value: 10.5281/zenodo.21493110
     description: "Archived software on Zenodo (concept DOI; always resolves to the latest version)"
 date-released: "2026-09-20"
+preferred-citation:
+  type: article
+  title: "RNA modular expression laboratory (RNAmel): an integrated R/Shiny platform for reproducible bulk RNA-seq analysis and interpretation"
+  authors:
+    - family-names: Matmat
+      given-names: Karim
+      orcid: "https://orcid.org/0009-0009-8226-4846"
+    - family-names: Pfanner
+      given-names: Tamara
+    - family-names: Silveira
+      given-names: "Rafael P."
+    - family-names: Wymann
+      given-names: "Matthias P."
+  journal: "BMC Bioinformatics"
+  year: 2026
+  doi: "10.1186/s12859-026-06710-x"
+  url: "https://doi.org/10.1186/s12859-026-06710-x"
+  status: advance-publication
+  notes: "Article in Press (accepted 7 October 2026). Volume, issue and page numbers to be added with the final version."
