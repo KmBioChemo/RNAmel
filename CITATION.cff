@@ -39,13 +39,13 @@ keywords:
   - R
   - reproducibility
 license: MIT
-version: 0.18.1
+version: 0.18.2
 doi: 10.5281/zenodo.21493110
 identifiers:
   - type: doi
     value: 10.5281/zenodo.21493110
     description: "Archived software on Zenodo (concept DOI; always resolves to the latest version)"
-date-released: "2026-09-20"
+date-released: "2026-12-11"
 preferred-citation:
   type: article
   title: "RNA modular expression laboratory (RNAmel): an integrated R/Shiny platform for reproducible bulk RNA-seq analysis and interpretation"
