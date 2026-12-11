@@ -245,12 +245,18 @@ select, select option { font-size: 0.8rem !important; }
   background: var(--rf-accent-dark) !important;
   border-color: var(--rf-accent-dark) !important;
 }
-.btn-default, .btn-outline-secondary, .btn-secondary {
+/* shiny::actionButton() always adds `btn-default`, so a button asked to be
+   `btn-primary` carries both classes. Keep the neutral look off those: it
+   comes later in the file and would otherwise win every !important tie,
+   leaving primary buttons grey at rest and grey-on-green once focused. */
+.btn-default:not(.btn-primary):not(.btn-success),
+.btn-outline-secondary, .btn-secondary {
   background: var(--rf-surface) !important;
   border: 1px solid var(--rf-border-strong) !important;
   color: var(--rf-body) !important;
 }
-.btn-default:hover, .btn-outline-secondary:hover, .btn-secondary:hover {
+.btn-default:not(.btn-primary):not(.btn-success):hover,
+.btn-outline-secondary:hover, .btn-secondary:hover {
   background: var(--rf-surface-2) !important; color: var(--rf-ink) !important;
 }
 .btn:focus-visible { box-shadow: 0 0 0 3px var(--rf-accent-ring) !important; }
