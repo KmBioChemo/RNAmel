@@ -1,3 +1,16 @@
+# RNAmel 0.18.2 (2026-12-11)
+
+## Bug fixes
+
+- Pathway activity (PROGENy) no longer stops with "Network contains repeated
+  edges". The bundled `progeny_human.rds` holds 13 duplicated source-to-target
+  rows, which decoupleR 2.8.0 rejects; `run_activity()` now drops repeated
+  edges before scoring. Two regression tests cover it (repeated edges, and the
+  bundled network scored end to end).
+- Report tab: the stacked cards are no longer squeezed into the window height
+  (headers overlapped their content on a short screen). The cards keep their
+  natural height and the page scrolls.
+
 # RNAmel 0.18.1 (2026-09-20)
 
 ## Bug fixes and reproducibility
