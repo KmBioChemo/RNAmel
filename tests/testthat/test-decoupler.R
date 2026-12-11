@@ -80,6 +80,36 @@ test_that("run_activity scores a synthetic pathway network (mlm)", {
   expect_gt(sc[["PW_UP"]], sc[["PW_DN"]])   # up-footprint activated, down repressed
 })
 
+test_that("run_activity tolerates repeated source->target edges", {
+  skip_if_not_installed("decoupleR")
+  # decoupleR rejects duplicated edges; the bundled PROGENy table had a few.
+  net <- data.frame(
+    source = rep(c("TF_UP", "TF_DN"), each = 4),
+    target = c("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"),
+    mor = 1, stringsAsFactors = FALSE)
+  net_dup <- rbind(net, net[1, ])                      # one repeated edge
+  out <- run_activity(de_act, net_dup, method = "ulm", mor_col = "mor",
+                      min_size = 3)
+  ref <- run_activity(de_act, net, method = "ulm", mor_col = "mor",
+                      min_size = 3)
+  expect_equal(out, ref)
+})
+
+test_that("the bundled PROGENy network can be scored end to end", {
+  skip_if_not_installed("decoupleR")
+  net <- load_bundled_network("progeny_human.rds")
+  skip_if(is.null(net), "bundled PROGENy network not available")
+  set.seed(1)
+  genes <- unique(net$target)
+  de_p <- data.frame(
+    gene = genes, stat = stats::rnorm(length(genes)),
+    log2FoldChange = stats::rnorm(length(genes)),
+    pvalue = 0.5, padj = 0.5, stringsAsFactors = FALSE)
+  out <- run_activity(de_p, net, method = "mlm", mor_col = "weight")
+  expect_s3_class(out, "data.frame")
+  expect_gt(nrow(out), 0)
+})
+
 test_that("fig_activity_bar returns a ggplot for a synthetic activity table", {
   act <- data.frame(
     source = paste0("TF", 1:6),

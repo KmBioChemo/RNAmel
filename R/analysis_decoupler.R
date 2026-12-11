@@ -180,6 +180,13 @@ run_activity <- function(de, network, method = c("ulm", "mlm"),
   if (!mor_col %in% colnames(network)) {
     stop("Network has no '", mor_col, "' weight column.", call. = FALSE)
   }
+  # decoupleR (2.8.0) refuses a network with repeated source->target edges.
+  # The bundled PROGENy table holds 13 of them (exact duplicate rows), so keep
+  # the first occurrence of each edge.
+  dup <- duplicated(network[, c("source", "target"), drop = FALSE])
+  if (any(dup)) {
+    network <- network[!dup, , drop = FALSE]
+  }
   mat <- activity_input(de, by = by)
   fun <- if (method == "ulm") decoupleR::run_ulm else decoupleR::run_mlm
   res <- fun(mat = mat, network = network, .source = "source",
