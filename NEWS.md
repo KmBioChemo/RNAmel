@@ -10,6 +10,12 @@
 - Report tab: the stacked cards are no longer squeezed into the window height
   (headers overlapped their content on a short screen). The cards keep their
   natural height and the page scrolls.
+- Buttons: primary and success buttons (Run DESeq2, Run enrichment, Infer
+  activity, Compute scores, ...) were drawn like secondary ones, and showed
+  grey text on a dark-green background once focused. `shiny::actionButton()`
+  always adds `btn-default`, whose neutral style came later in the stylesheet
+  and won every tie; it no longer applies to buttons that also carry
+  `btn-primary` or `btn-success`.
 
 # RNAmel 0.18.1 (2026-09-20)
 
