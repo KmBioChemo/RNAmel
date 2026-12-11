@@ -12,10 +12,18 @@ NULL
 #' @export
 mod_report_ui <- function(id) {
   ns <- shiny::NS(id)
-  shiny::tagList(
+  # The navbar page is fillable and this tab has no sidebar, so nothing
+  # scrolls by itself: the stacked cards were squeezed to fit the window
+  # (headers overlapping their bodies on a short screen). Keep them at their
+  # natural height inside a container that scrolls instead.
+  shiny::div(
+    class = "html-fill-item",
+    style = "overflow-y:auto;padding:2px 2px 12px;",
     bslib::layout_columns(
       col_widths = c(6, 6),
+      fill = FALSE,
       bslib::card(
+        fill = FALSE,
         bslib::card_header("Reproducible R script"),
         bslib::card_body(
           shiny::p(shiny::tags$small(
@@ -27,6 +35,7 @@ mod_report_ui <- function(id) {
         )
       ),
       bslib::card(
+        fill = FALSE,
         bslib::card_header("HTML report"),
         bslib::card_body(
           shiny::p(shiny::tags$small(
@@ -40,6 +49,7 @@ mod_report_ui <- function(id) {
       )
     ),
     bslib::card(
+      fill = FALSE,
       bslib::card_header(
         shiny::div(style = "display:flex;justify-content:space-between;align-items:center;",
                    shiny::span("Methods paragraph"),
@@ -55,6 +65,7 @@ mod_report_ui <- function(id) {
       )
     ),
     bslib::card(
+      fill = FALSE,
       bslib::card_header("Script preview"),
       bslib::card_body(
         shiny::tags$pre(
@@ -64,6 +75,7 @@ mod_report_ui <- function(id) {
       )
     ),
     bslib::card(
+      fill = FALSE,
       bslib::card_header("Session packages"),
       bslib::card_body(shiny::tableOutput(ns("manifest")))
     )
