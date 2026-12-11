@@ -1,5 +1,26 @@
 # Changelog
 
+## RNAmel 0.18.2 (2026-12-11)
+
+### Bug fixes
+
+- Pathway activity (PROGENy) no longer stops with “Network contains
+  repeated edges”. The bundled `progeny_human.rds` holds 13 duplicated
+  source-to-target rows, which decoupleR 2.8.0 rejects;
+  [`run_activity()`](https://KmBioChemo.github.io/RNAmel/reference/run_activity.md)
+  now drops repeated edges before scoring. Two regression tests cover it
+  (repeated edges, and the bundled network scored end to end).
+- Report tab: the stacked cards are no longer squeezed into the window
+  height (headers overlapped their content on a short screen). The cards
+  keep their natural height and the page scrolls.
+- Buttons: primary and success buttons (Run DESeq2, Run enrichment,
+  Infer activity, Compute scores, …) were drawn like secondary ones, and
+  showed grey text on a dark-green background once focused.
+  [`shiny::actionButton()`](https://rdrr.io/pkg/shiny/man/actionButton.html)
+  always adds `btn-default`, whose neutral style came later in the
+  stylesheet and won every tie; it no longer applies to buttons that
+  also carry `btn-primary` or `btn-success`.
+
 ## RNAmel 0.18.1 (2026-09-20)
 
 ### Bug fixes and reproducibility

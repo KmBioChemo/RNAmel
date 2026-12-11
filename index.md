@@ -19,7 +19,7 @@ Supported organisms: **human**, **mouse**, **rat**.
 ## Contents
 
 - [Gallery](#gallery)
-- [Why RNAmel?](#why-rnaflow)
+- [Why RNAmel?](#why-rnamel)
 - [Installation](#installation)
 - [Usage](#usage)
 - [Input formats](#input-formats)
@@ -237,14 +237,47 @@ the heavy Bioconductor dependency stack resolves reliably — the
 recommended way to share, deploy, or reproduce an environment.
 
 ``` bash
-docker build -t rnaflow .
-docker run --rm -p 8080:8080 rnaflow
+docker build -t rnamel .
+docker run --rm -p 8080:8080 rnamel
 # open http://localhost:8080
 ```
 
-For byte-for-byte package pinning on top of the container, generate an
-optional `renv.lock` with `Rscript dev/make_renv_lock.R` (see that file
-for details).
+The repository also ships an `renv.lock` capturing the exact package
+versions, for byte-for-byte reproducibility on top of the container
+(restore it with `renv::restore()`; regenerate it with
+`Rscript dev/make_renv_lock.R`).
+
+### Offline / air-gapped installation
+
+For machines with limited or no internet access (where Docker is also
+unavailable), prepare RNAmel on a connected machine, then transfer it:
+
+1.  On a computer **with internet**, restore the exact package versions
+    into renv’s cache using the lockfile shipped with the repository:
+
+    ``` r
+
+    install.packages("renv")
+    renv::restore(lockfile = "renv.lock")   # downloads the pinned package versions
+    ```
+
+2.  Copy the populated renv cache (`renv::paths$cache()`) and the RNAmel
+    source to the offline machine (for example, on a USB drive).
+
+3.  On the **offline** machine, restore from the local cache (no
+    network) and install RNAmel from source:
+
+    ``` r
+
+    renv::restore(lockfile = "renv.lock")
+    devtools::install_local("path/to/RNAmel")
+    ```
+
+Alternatively, download the source tarballs of RNAmel and its
+dependencies on a connected machine with
+[`download.packages()`](https://rdrr.io/r/utils/download.packages.html),
+transfer them, and install with
+`install.packages(<files>, repos = NULL)`.
 
 ### Programmatic API
 
@@ -271,6 +304,31 @@ p <- fig_volcano(res, lfc_thr = 1, padj_thr = 0.05,
                  n_label = 30, mode = "publication")
 save_ggplot(p, "volcano.pdf", "pdf", w = 5, h = 4)
 ```
+
+### AI-assisted interpretation (optional)
+
+RNAmel can draft a biological interpretation of a selected contrast with
+a large language model. The feature is **optional and off by default**;
+no data leave your machine unless you enable it.
+
+- **API key.** Enter your key in the app’s **AI** tab (a session-only
+  password field; it is held in memory, never stored or written to
+  exported files), or set the `ANTHROPIC_API_KEY` environment variable
+  before launching. The model is selectable in the same tab.
+- **Prompt.** The module sends a fixed system prompt that keeps the
+  model grounded in the supplied statistics, together with an
+  automatically assembled summary of the selected contrast (top up- and
+  down-regulated genes with log2 fold changes and adjusted p-values) and
+  its enrichment results. A suitable instruction is, for example:
+  *“Write a clear, rigorous biological interpretation grounded only in
+  the supplied statistics. Distinguish established biology from
+  speculation, state relevant limitations, and organise the output into
+  Summary, Up-regulated programs, Down-regulated programs, Pathways and
+  enrichment, and Caveats and follow-up.”*
+- **Output.** A short, structured, editable Markdown narrative. It is a
+  hypothesis-generating aid, is non-deterministic, and is **not** a
+  reproducible analytical result; always check it against the primary
+  tables, figures, and literature.
 
 ## Input formats
 
@@ -379,6 +437,20 @@ devtools::load_all()
 devtools::test()
 devtools::check()
 ```
+
+## Citation
+
+If you use RNAmel, please cite the article:
+
+> Matmat K, Pfanner T, Silveira RP, Wymann MP. RNA modular expression
+> laboratory (RNAmel): an integrated R/Shiny platform for reproducible
+> bulk RNA-seq analysis and interpretation. *BMC Bioinformatics* (2026).
+> <https://doi.org/10.1186/s12859-026-06710-x> (advance publication)
+
+To cite the exact software release you used, also cite the archived
+version on Zenodo (<https://doi.org/10.5281/zenodo.21493110>). Both
+entries are available from R with `citation("RNAmel")`, and from
+GitHub’s “Cite this repository” button.
 
 ## License
 
