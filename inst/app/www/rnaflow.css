@@ -168,6 +168,13 @@ input[type=number], input[type=text], input[type=color] {
   border-radius: var(--rf-radius-sm) !important;
   min-height: 30px !important; padding: 3px 8px !important;
 }
+/* selectize's inner search field is an input[type=text]: keep it invisible, otherwise the
+   generic text-input rule above draws a small bordered capsule next to every selected value */
+.selectize-input > input[type=text] {
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background: transparent !important; padding: 0 !important;
+  height: auto !important; min-height: 0 !important;
+}
 .selectize-input.focus {
   border-color: var(--rf-accent) !important;
   box-shadow: 0 0 0 3px var(--rf-accent-ring) !important;
