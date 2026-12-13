@@ -37,9 +37,9 @@ get_gene_sets <- function(organism, collection = "H", subcollection = NULL,
   df <- msigdbr::msigdbr(species = species, collection = collection,
                          subcollection = subcollection)
   if (nrow(df) == 0) {
-    stop("No gene sets returned for collection '", collection, "'",
-         if (!is.null(subcollection)) paste0(" / '", subcollection, "'"),
-         ". Check the collection name.", call. = FALSE)
+    sub_txt <- if (!is.null(subcollection)) sprintf(" / '%s'", subcollection) else ""
+    stop(sprintf("No gene sets returned for collection '%s'%s. Check the collection name.",
+                 collection, sub_txt), call. = FALSE)
   }
   gene_col <- if (id_type == "symbol") "gene_symbol" else "ncbi_gene"
   split(as.character(df[[gene_col]]), df$gs_name)

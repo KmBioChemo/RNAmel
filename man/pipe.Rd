@@ -3,6 +3,17 @@
 \name{\%>\%}
 \alias{\%>\%}
 \title{Pipe operator}
+\arguments{
+\item{lhs}{a value or the magrittr placeholder.}
+
+\item{rhs}{a function call using the magrittr semantics.}
+}
+\value{
+The result of calling \code{rhs(lhs)}.
+}
 \description{
 Re-exported from magrittr for use inside the package.
+}
+\examples{
+c(4, 9, 16) \%>\% sqrt()
 }

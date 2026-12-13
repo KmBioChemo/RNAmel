@@ -19,7 +19,7 @@ Runs the full RNAmel Shiny app, which assembles all modules
 (data, DE, volcano, heatmap, PCA, ...) into a single interface.
 }
 \examples{
-\dontrun{
-  RNAmel::run_app()
+if (interactive()) {
+  run_app()
 }
 }

@@ -8,8 +8,8 @@
 #' @return invisibly returns the Shiny app object
 #' @export
 #' @examples
-#' \dontrun{
-#'   RNAmel::run_app()
+#' if (interactive()) {
+#'   run_app()
 #' }
 run_app <- function(port = NULL, launch_browser = TRUE) {
   shiny::shinyApp(

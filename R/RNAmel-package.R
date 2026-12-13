@@ -27,6 +27,11 @@
 #'
 #' Re-exported from magrittr for use inside the package.
 #'
+#' @param lhs a value or the magrittr placeholder.
+#' @param rhs a function call using the magrittr semantics.
+#' @return The result of calling `rhs(lhs)`.
+#' @examples
+#' c(4, 9, 16) %>% sqrt()
 #' @importFrom magrittr %>%
 #' @name %>%
 #' @rdname pipe

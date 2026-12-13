@@ -263,7 +263,7 @@ call_claude <- function(prompt, api_key = Sys.getenv("ANTHROPIC_API_KEY"),
     } else if (status == 429) {
       msg <- paste0(msg, " (rate limited -- wait and retry)")
     }
-    stop(sprintf("Claude API error (HTTP %d): %s", status, msg), call. = FALSE)
+    stop(sprintf("Claude API request failed (HTTP %d): %s", status, msg), call. = FALSE)
   }
   if (identical(parsed$stop_reason, "refusal")) {
     stop("The model declined to answer this request.", call. = FALSE)

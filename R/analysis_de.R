@@ -36,13 +36,12 @@ NULL
 #'   `shrink = TRUE`.
 #' @export
 #' @examples
-#' \dontrun{
-#'   counts <- read_counts("counts.csv")
-#'   meta   <- read_metadata("metadata.csv", counts_samples = colnames(counts))
-#'   res    <- run_deseq2(counts, meta,
-#'                        design = ~ condition,
-#'                        contrast = c("condition", "Treatment", "Control"))
-#' }
+#' d <- demo_data("airway")
+#' res <- run_deseq2(d$counts[1:1500, ], d$metadata,
+#'                   design = ~ cell + condition,
+#'                   contrast = c("condition", "Dex", "Control"),
+#'                   shrink = FALSE)
+#' head(res, 3)
 run_deseq2 <- function(counts, metadata,
                        design = ~condition,
                        contrast = NULL,

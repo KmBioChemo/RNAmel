@@ -7,7 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
+```{r knitr-options, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
                       fig.height = 4)
 have_deseq2 <- requireNamespace("DESeq2", quietly = TRUE)
@@ -134,3 +134,9 @@ run_app()
 
 See the [package website](https://KmBioChemo.github.io/RNAmel/) for the full
 function reference and the README for the feature overview.
+
+## Session information
+
+```{r session-info}
+sessionInfo()
+```
