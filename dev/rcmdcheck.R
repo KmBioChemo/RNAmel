@@ -21,6 +21,25 @@ want <- setdiff(want[nzchar(want)], c("R", "NA"))
 missing_pkgs <- want[!vapply(want, requireNamespace, NA, quietly = TRUE)]
 cat("Missing dependencies:", if (length(missing_pkgs)) paste(missing_pkgs, collapse = ", ") else "none", "\n")
 
+# For every dependency that is still missing, say why (not in the repositories
+# at all, or present but failing to install) and retry once, keeping the error.
+diag <- character()
+if (length(missing_pkgs)) {
+  ap <- rownames(available.packages())
+  for (p in missing_pkgs) {
+    msgs <- character()
+    withCallingHandlers(
+      tryCatch(BiocManager::install(p, ask = FALSE, update = FALSE, force = TRUE),
+               error = function(e) msgs <<- c(msgs, paste("ERROR:", conditionMessage(e)))),
+      warning = function(w) { msgs <<- c(msgs, paste("WARNING:", conditionMessage(w))); invokeRestart("muffleWarning") })
+    ok <- requireNamespace(p, quietly = TRUE)
+    diag <- c(diag, sprintf("%s: in repositories = %s, installed after retry = %s", p, p %in% ap, ok),
+              paste("   ", utils::head(msgs, 6)))
+  }
+  cat(diag, sep = "\n")
+  missing_pkgs <- missing_pkgs[!vapply(missing_pkgs, requireNamespace, NA, quietly = TRUE)]
+}
+
 message("== building (with the vignette) ==")
 status <- system2("R", c("CMD", "build", "."))
 tarball <- list.files(".", pattern = "^RNAmel_.*\\.tar\\.gz$")
@@ -28,7 +47,9 @@ stopifnot(status == 0L, length(tarball) == 1L)
 cat(sprintf("tarball: %s (%.2f MB)\n", tarball, file.size(tarball) / 1e6))
 
 message("== R CMD check ==")
-Sys.setenv("_R_CHECK_FORCE_SUGGESTS_" = "true", "_R_CHECK_TESTS_NLINES_" = "60")
+# As on the Bioconductor build machines: a Suggests that is momentarily
+# unavailable on devel must not stop the check (the package has to cope).
+Sys.setenv("_R_CHECK_FORCE_SUGGESTS_" = "false", "_R_CHECK_TESTS_NLINES_" = "60")
 t0 <- Sys.time()
 st <- system2("R", c("CMD", "check", "--no-manual", "--timings", "--run-donttest", tarball))
 cat(sprintf("R CMD check exit status %s after %.1f min\n", st,
@@ -38,7 +59,7 @@ chk <- "RNAmel.Rcheck"
 log <- if (file.exists(file.path(chk, "00check.log"))) readLines(file.path(chk, "00check.log")) else "(no 00check.log)"
 out <- c(sprintf("R %s | Bioconductor %s | missing dependencies: %s", getRversion(),
                  BiocManager::version(), if (length(missing_pkgs)) paste(missing_pkgs, collapse = ", ") else "none"),
-         "", log)
+         if (length(diag)) c("", "---- dependencies that could not be installed ----", diag), "", log)
 for (f in c("tests/testthat.Rout.fail", "tests/testthat.Rout")) {
   p <- file.path(chk, f)
   if (file.exists(p)) { out <- c(out, "", paste("----", f, "(tail) ----"), tail(readLines(p), 60)); break }
