@@ -10,9 +10,14 @@ cat("R", as.character(getRversion()), "| Bioconductor", as.character(BiocManager
 
 system2("git", c("config", "--global", "--add", "safe.directory", normalizePath(".")))
 
-message("== installing dependencies (Imports + Suggests) ==")
-remotes::install_deps(".", dependencies = TRUE, upgrade = "never")
-BiocManager::install("BiocCheck", ask = FALSE, update = FALSE)
+# Only what building the package and its vignette needs (Depends + Imports and the
+# vignette toolchain). The optional Suggests (WGCNA, clusterProfiler, org.*.eg.db...)
+# are skipped here: BiocCheck does not load them. A full R CMD check needs them.
+message("== installing dependencies (Depends + Imports + vignette tools) ==")
+if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
+remotes::install_deps(".", dependencies = c("Depends", "Imports"), upgrade = "never")
+BiocManager::install(c("BiocCheck", "knitr", "rmarkdown", "testthat"),
+                     ask = FALSE, update = FALSE)
 
 message("== building the source tarball ==")
 status <- system2("R", c("CMD", "build", "--no-manual", "."))
