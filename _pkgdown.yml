@@ -26,6 +26,11 @@ reference:
   - validate_metadata
   - validate_de_results
 
+- title: Demo data
+  desc: Bundled example datasets and small precomputed results, used by the examples.
+  contents:
+  - demo_data
+
 - title: Differential expression
   contents:
   - run_deseq2

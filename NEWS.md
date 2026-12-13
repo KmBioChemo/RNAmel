@@ -1,3 +1,28 @@
+# RNAmel 0.99.0 (2026-12-13)
+
+First version prepared for a Bioconductor submission (Bioconductor numbering: new
+packages start at 0.99.0).
+
+## New
+
+- `demo_data()`, `demo_de()`, `demo_contrasts()` and `demo_wgcna()` expose the
+  bundled airway and TCGA demo datasets and small precomputed DESeq2 / WGCNA
+  results, so examples run in seconds.
+- Every exported function now has a documented return value and a runnable
+  example (examples that need a browser, an API key or the network are wrapped in
+  `if (interactive())` or `\dontrun{}`).
+
+## Changes
+
+- The TCGA demo counts are shipped gzip-compressed (`demo_tcga_counts.csv.gz`);
+  `read_counts()`, `read_metadata()` and `read_de_results()` read `.gz` files
+  directly. The package tarball drops from 12 MB to under 6 MB.
+- `compute_umap()` seeds the random generator through `withr::with_seed()` and
+  leaves the caller's RNG state untouched; `withr` moves from Suggests to Imports.
+- Added `biocViews` and a vignette `sessionInfo()` section; examples that rely on
+  optional packages (`eulerr`, `decoupleR`) are guarded.
+- The maintainer contact address is now a durable personal address.
+
 # RNAmel 0.18.3 (2026-12-13)
 
 ## Bug fixes
