@@ -26,9 +26,11 @@ COMPARE_FILLS <- c("#1D9E75", "#C0392B", "#2980B9", "#E67E22", "#8E44AD")
 #' @param show_percent also annotate regions with percentages
 #' @return an \pkg{eulerr} plot object (grid grob); prints as a figure
 #' @examples
-#' sets <- contrast_sig_sets(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1,
-#'                          direction = "either")
-#' fig_venn(sets)
+#' if (requireNamespace("eulerr", quietly = TRUE)) {
+#'   sets <- contrast_sig_sets(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1,
+#'                             direction = "either")
+#'   fig_venn(sets)
+#' }
 #' @export
 fig_venn <- function(sets, fill = COMPARE_FILLS, alpha = 0.55,
                      show_counts = TRUE, show_percent = FALSE) {

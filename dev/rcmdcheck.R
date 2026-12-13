@@ -40,6 +40,13 @@ if (length(missing_pkgs)) {
   missing_pkgs <- missing_pkgs[!vapply(missing_pkgs, requireNamespace, NA, quietly = TRUE)]
 }
 
+# Run every example on its own first, so that one failure does not hide the
+# next ones (R CMD check stops at the first failing example).
+BiocManager::install("pkgload", ask = FALSE, update = FALSE)
+message("== every example, one by one ==")
+ex_out <- system2("Rscript", c("dev/run_rd_examples.R", "--donttest"), stdout = TRUE, stderr = TRUE)
+cat(ex_out, sep = "\n")
+
 message("== building (with the vignette) ==")
 status <- system2("R", c("CMD", "build", "."))
 tarball <- list.files(".", pattern = "^RNAmel_.*\\.tar\\.gz$")
@@ -59,7 +66,9 @@ chk <- "RNAmel.Rcheck"
 log <- if (file.exists(file.path(chk, "00check.log"))) readLines(file.path(chk, "00check.log")) else "(no 00check.log)"
 out <- c(sprintf("R %s | Bioconductor %s | missing dependencies: %s", getRversion(),
                  BiocManager::version(), if (length(missing_pkgs)) paste(missing_pkgs, collapse = ", ") else "none"),
-         if (length(diag)) c("", "---- dependencies that could not be installed ----", diag), "", log)
+         if (length(diag)) c("", "---- dependencies that could not be installed ----", diag),
+         "", "---- every example run one by one (failures and slow ones) ----",
+         utils::tail(ex_out[nzchar(ex_out)], 40), "", log)
 for (f in c("tests/testthat.Rout.fail", "tests/testthat.Rout")) {
   p <- file.path(chk, f)
   if (file.exists(p)) { out <- c(out, "", paste("----", f, "(tail) ----"), tail(readLines(p), 60)); break }

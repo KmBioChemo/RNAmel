@@ -37,8 +37,10 @@ decreasing absolute score
 Infer regulator / pathway activity from a DE contrast
 }
 \examples{
-net <- get_tf_network("human")
-de <- demo_de()
-act <- run_activity(de[order(de$padj)[1:1000], ], net, method = "ulm")
-head(act)
+if (requireNamespace("decoupleR", quietly = TRUE)) {
+  net <- get_tf_network("human")
+  de <- demo_de()
+  act <- run_activity(de[order(de$padj)[1:1000], ], net, method = "ulm")
+  head(act)
+}
 }

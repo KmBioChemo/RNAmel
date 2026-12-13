@@ -173,10 +173,12 @@ get_pathway_network <- function(organism, top = 500) {
 #' @return a data.frame (`source`, `score`, `p_value`, `padj`) sorted by
 #'   decreasing absolute score
 #' @examples
-#' net <- get_tf_network("human")
-#' de <- demo_de()
-#' act <- run_activity(de[order(de$padj)[1:1000], ], net, method = "ulm")
-#' head(act)
+#' if (requireNamespace("decoupleR", quietly = TRUE)) {
+#'   net <- get_tf_network("human")
+#'   de <- demo_de()
+#'   act <- run_activity(de[order(de$padj)[1:1000], ], net, method = "ulm")
+#'   head(act)
+#' }
 #' @export
 run_activity <- function(de, network, method = c("ulm", "mlm"),
                          mor_col = "mor", by = "stat", min_size = 5) {
