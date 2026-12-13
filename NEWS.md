@@ -1,3 +1,12 @@
+# RNAmel 0.18.3 (2026-12-13)
+
+## Bug fixes
+
+- Dropdowns: every selectize list (organism, contrast, export DPI, ...) no longer
+  shows a small bordered capsule next to the selected value. The generic text-input
+  style (border, radius, padding, fixed height) was also applied to the hidden
+  search field selectize keeps inside each list; that field is now reset.
+
 # RNAmel 0.18.2 (2026-12-11)
 
 ## Bug fixes
