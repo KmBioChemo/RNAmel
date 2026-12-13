@@ -20,6 +20,9 @@ NULL
 #' @param lfc_thr absolute log2FoldChange threshold
 #' @param direction one of "either" (default), "up", "down"
 #' @return a character vector of gene IDs passing the thresholds
+#' @examples
+#' con <- demo_contrasts()
+#' head(contrast_sig_genes(con[[1]], padj_thr = 0.05, lfc_thr = 1, direction = "up"))
 #' @export
 contrast_sig_genes <- function(res, padj_thr = 0.05, lfc_thr = 1,
                                direction = c("either", "up", "down")) {
@@ -43,6 +46,10 @@ contrast_sig_genes <- function(res, padj_thr = 0.05, lfc_thr = 1,
 #' @param contrasts a named list of DE results data.frames
 #' @inheritParams contrast_sig_genes
 #' @return a named list of character vectors (one per contrast)
+#' @examples
+#' sets <- contrast_sig_sets(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1,
+#'                           direction = "either")
+#' lengths(sets)
 #' @export
 contrast_sig_sets <- function(contrasts, padj_thr = 0.05, lfc_thr = 1,
                               direction = c("either", "up", "down")) {
@@ -65,6 +72,9 @@ contrast_sig_sets <- function(contrasts, padj_thr = 0.05, lfc_thr = 1,
 #' @param genes optional character vector restricting (and ordering) the
 #'   rows. If `NULL`, the union of all genes across contrasts is used.
 #' @return a numeric matrix (genes x contrasts) of log2FoldChange values
+#' @examples
+#' con <- demo_contrasts()
+#' contrast_lfc_matrix(con, genes = head(con[[1]]$gene, 6))
 #' @export
 contrast_lfc_matrix <- function(contrasts, genes = NULL) {
   contrasts <- check_contrasts(contrasts)

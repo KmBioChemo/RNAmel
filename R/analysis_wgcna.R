@@ -43,6 +43,11 @@ with_wgcna_cor <- function(expr) {
 #' @param counts_norm normalized matrix (genes x samples)
 #' @param n_genes number of top-variance genes to keep
 #' @return a samples x genes numeric matrix (`datExpr`)
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' datExpr <- wgcna_datexpr(nc, n_genes = 500)
+#' dim(datExpr)   # samples x genes
 #' @export
 wgcna_datexpr <- function(counts_norm, n_genes = 3000) {
   if (is.null(counts_norm) || !is.matrix(counts_norm) && !is.data.frame(counts_norm)) {
@@ -77,6 +82,10 @@ wgcna_datexpr <- function(counts_norm, n_genes = 3000) {
 #' @param network_type "signed" (default), "unsigned", or "signed hybrid"
 #' @param rsq_cut scale-free topology R^2 target used to suggest a power
 #' @return a list with `fit_indices` (data.frame) and `suggested` (numeric)
+#' @examples
+#' w <- demo_wgcna()
+#' sft <- wgcna_pick_power(w$wg$datExpr, powers = 1:12)
+#' sft$suggested
 #' @export
 wgcna_pick_power <- function(datExpr, powers = 1:20,
                              network_type = "signed", rsq_cut = 0.8) {
@@ -133,6 +142,10 @@ wgcna_default_power <- function(n_samples, network_type = "signed") {
 #' @return a list: `modules` (named vector gene -> color), `MEs` (module
 #'   eigengenes, samples x modules), `power`, `n_samples`, `datExpr`,
 #'   `dendro` (the blockwise dendrogram)
+#' @examples
+#' w <- demo_wgcna()
+#' wg <- run_wgcna(w$wg$datExpr, power = w$wg$power, min_module_size = 20)
+#' table(wg$modules)
 #' @export
 run_wgcna <- function(datExpr, power, network_type = "signed",
                       min_module_size = 30, merge_cut_height = 0.25,
@@ -171,6 +184,11 @@ run_wgcna <- function(datExpr, power, network_type = "signed",
 #' @param metadata data.frame (column 1 = sample ID, rest = annotations)
 #' @param samples sample IDs to keep / order by (e.g. `rownames(datExpr)`)
 #' @return a samples x traits numeric matrix
+#' @examples
+#' meta <- data.frame(sample = paste0("s", 1:6),
+#'                    condition = rep(c("A", "B", "C"), 2),
+#'                    batch = rep(c("X", "Y"), 3))
+#' build_traits(meta, meta$sample)
 #' @export
 build_traits <- function(metadata, samples) {
   if (is.null(metadata) || ncol(metadata) < 2) {
@@ -211,6 +229,12 @@ build_traits <- function(metadata, samples) {
 #'   (Benjamini-Hochberg across the whole matrix), `n` (samples)
 #' @details Many correlations are tested at once, so `padj` applies BH
 #'   correction across all module x trait cells; prefer it over raw `p`.
+#' @examples
+#' w <- demo_wgcna()
+#' wg <- w$wg
+#' traits <- build_traits(w$metadata, rownames(wg$MEs))
+#' mt <- module_trait_cor(wg$MEs, traits)
+#' mt
 #' @export
 module_trait_cor <- function(MEs, traits) {
   if (!requireNamespace("WGCNA", quietly = TRUE)) {
@@ -239,6 +263,11 @@ module_trait_cor <- function(MEs, traits) {
 #' @param module module color
 #' @param n number of hub genes to return
 #' @return a data.frame (gene, kME) sorted by descending kME
+#' @examples
+#' w <- demo_wgcna()
+#' wg <- w$wg
+#' mod <- setdiff(unique(wg$modules), "grey")[1]
+#' hub_genes(wg, mod, n = 5)
 #' @export
 hub_genes <- function(wg, module, n = 20) {
   if (!requireNamespace("WGCNA", quietly = TRUE)) {
@@ -266,6 +295,10 @@ hub_genes <- function(wg, module, n = 20) {
 #' @param exclude_grey drop the unassigned "grey" module (default TRUE)
 #' @return a named list of character vectors (module color -> genes), ready
 #'   to feed [run_ora()] for module-to-pathway enrichment
+#' @examples
+#' w <- demo_wgcna()
+#' wg <- w$wg
+#' lengths(module_gene_list(wg))
 #' @export
 module_gene_list <- function(wg, exclude_grey = TRUE) {
   gl <- split(names(wg$modules), wg$modules)
@@ -277,6 +310,10 @@ module_gene_list <- function(wg, exclude_grey = TRUE) {
 #'
 #' @param wg the list returned by [run_wgcna()]
 #' @return a data.frame (module, n_genes) sorted by size, grey last
+#' @examples
+#' w <- demo_wgcna()
+#' wg <- w$wg
+#' module_summary(wg)
 #' @export
 module_summary <- function(wg) {
   tab <- table(wg$modules)

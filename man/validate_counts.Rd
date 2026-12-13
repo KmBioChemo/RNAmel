@@ -21,3 +21,7 @@ gene IDs as rownames and sample IDs as column names. Catches common
 problems early (negative values, empty all-zero sample columns,
 non-integer for DESeq2, missing rownames, duplicated genes).
 }
+\examples{
+d <- demo_data("airway")
+validate_counts(d$counts)
+}

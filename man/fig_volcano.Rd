@@ -60,3 +60,6 @@ Static (ggplot2) and interactive (plotly) volcano plots. Both share a
 common data preparation step and respect the exploration/publication
 theme mode.
 }
+\examples{
+fig_volcano(demo_de(), lfc_thr = 1, padj_thr = 0.05, n_label = 10)
+}

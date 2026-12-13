@@ -26,3 +26,8 @@ a list with \code{fit_indices} (data.frame) and \code{suggested} (numeric)
 \description{
 Soft-threshold (power) selection
 }
+\examples{
+w <- demo_wgcna()
+sft <- wgcna_pick_power(w$wg$datExpr, powers = 1:12)
+sft$suggested
+}

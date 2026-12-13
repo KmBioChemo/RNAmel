@@ -34,3 +34,14 @@ a project list
 Bundles the live analysis objects into the canonical project structure
 (see \code{\link[=empty_project]{empty_project()}}). Shared by the project-manager and report modules.
 }
+\examples{
+d <- demo_data("airway")
+store <- contrast_store_upsert(
+  list(), "condition: Dex vs Control", demo_de(),
+  list(design_var = "condition", treated = "Dex", reference = "Control",
+       covariates = "cell", shrink = TRUE, shrink_used = "apeglm",
+       min_count = 10, alpha = 0.05))
+project <- assemble_project("airway demo", "human", d$counts, d$metadata,
+                            contrasts = store)
+names(project)
+}

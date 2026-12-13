@@ -18,3 +18,9 @@ a samples x traits numeric matrix
 Each annotation column is expanded into one indicator (0/1) column per
 level, so module eigengenes can be correlated against every group.
 }
+\examples{
+meta <- data.frame(sample = paste0("s", 1:6),
+                   condition = rep(c("A", "B", "C"), 2),
+                   batch = rep(c("X", "Y"), 3))
+build_traits(meta, meta$sample)
+}

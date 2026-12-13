@@ -19,3 +19,7 @@ its offline static-table fallback is broken upstream), it falls back to the
 human CollecTRI network bundled with the package, so activity inference
 keeps working fully offline.
 }
+\examples{
+net <- get_tf_network("human")
+head(net)
+}

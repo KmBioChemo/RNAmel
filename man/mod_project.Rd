@@ -20,9 +20,26 @@ mod_project_server(id, data_mod, contrast_store, settings_store = NULL)
 
 \item{settings_store}{optional \code{reactiveVal} with enrichment / WGCNA settings}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 Save the full analysis session (counts, metadata, organism, and the whole
 contrast store) to a \code{.rnaflow.rds} file, reload one, and re-open recent
 projects. Restoration pushes state back into the data layer and the
 contrast store so every downstream tab updates.
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_data_ui("data"), mod_project_ui("project"))
+  server <- function(input, output, session) {
+    data_mod <- mod_data_server("data")
+    store <- shiny::reactiveVal(list())
+    settings <- shiny::reactiveVal(list())
+    mod_project_server("project", data_mod, store, settings)
+  }
+  shiny::shinyApp(ui, server)
+}
 }

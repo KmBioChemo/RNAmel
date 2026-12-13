@@ -20,6 +20,11 @@ NULL
 #'   "CP:KEGG_LEGACY", "GO:BP" (passed through to \pkg{msigdbr})
 #' @param id_type "symbol" (default, for GSEA on the DE table) or "entrez"
 #' @return a named list of character vectors (gene set name -> genes)
+#' @examples
+#' \donttest{
+#' hallmark <- get_gene_sets("human", "H")
+#' length(hallmark)
+#' }
 #' @export
 get_gene_sets <- function(organism, collection = "H", subcollection = NULL,
                           id_type = c("symbol", "entrez")) {
@@ -47,6 +52,9 @@ get_gene_sets <- function(organism, collection = "H", subcollection = NULL,
 #'   (sign(log2FC) * -log10(pvalue)), or "log2fc"
 #' @return a named numeric vector (gene -> score), sorted decreasing, with
 #'   NAs and duplicate genes removed
+#' @examples
+#' ranks <- rank_genes(demo_de(), by = "stat")
+#' head(ranks)
 #' @export
 rank_genes <- function(res, by = c("stat", "signed_p", "log2fc")) {
   by <- match.arg(by)
@@ -93,6 +101,13 @@ rank_genes <- function(res, by = c("stat", "signed_p", "log2fc")) {
 #'   (typically gene symbols). The Shiny app maps IDs to symbols before calling
 #'   this; a script that passes Ensembl/Entrez IDs against symbol-keyed sets
 #'   will match nothing. Use [ids_to_symbols()] / [map_de_to_symbols()] first.
+#' @examples
+#' de <- demo_de()
+#' ranks <- rank_genes(de, by = "stat")
+#' sets <- list(TOP_UP = names(ranks)[1:80],
+#'              TOP_DOWN = names(ranks)[(length(ranks) - 79):length(ranks)],
+#'              MIDDLE = names(ranks)[1400:1480])
+#' run_gsea(de, sets, rank_by = "stat", min_size = 10, eps = 1e-3)
 #' @export
 run_gsea <- function(res, gene_sets, rank_by = "stat",
                      min_size = 15, max_size = 500, eps = 0) {
@@ -150,6 +165,13 @@ run_gsea <- function(res, gene_sets, rank_by = "stat",
 #' @param min_size,max_size gene-set size filters
 #' @return a tidy data.frame with columns: ID, Description, GeneRatio,
 #'   BgRatio, pvalue, padj, qvalue, Count, geneID (possibly zero rows)
+#' @examples
+#' \donttest{
+#' de <- demo_de()
+#' up <- de$gene[which(de$padj < 0.05 & de$log2FoldChange > 1)]
+#' ora <- run_ora(up, organism = "human", db = "GO", ont = "BP", universe = de$gene)
+#' head(ora)
+#' }
 #' @export
 run_ora <- function(genes, organism, db = c("GO", "KEGG", "Reactome"),
                     ont = c("BP", "MF", "CC"), universe = NULL,

@@ -17,3 +17,9 @@ a samples x genes numeric matrix (\code{datExpr})
 \description{
 Selects the most variable genes and transposes to samples x genes.
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+datExpr <- wgcna_datexpr(nc, n_genes = 500)
+dim(datExpr)   # samples x genes
+}

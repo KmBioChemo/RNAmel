@@ -19,3 +19,7 @@ a ggplot2 object
 \description{
 Library-size bar chart
 }
+\examples{
+d <- demo_data("airway")
+fig_lib_sizes(d$counts, d$metadata)
+}

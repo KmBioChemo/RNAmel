@@ -66,6 +66,9 @@ load_bundled_network <- function(name) {
 #'
 #' @param organism one of "human", "mouse", "rat"
 #' @return a network data.frame (`source`, `target`, `mor`)
+#' @examples
+#' net <- get_tf_network("human")
+#' head(net)
 #' @export
 get_tf_network <- function(organism) {
   org <- decoupler_organism(organism)
@@ -111,6 +114,9 @@ get_tf_network <- function(organism) {
 #' @param organism one of "human", "mouse", "rat"
 #' @param top number of most responsive genes per pathway
 #' @return a network data.frame (`source`, `target`, `weight`, ...)
+#' @examples
+#' net <- get_pathway_network("human", top = 100)
+#' head(net)
 #' @export
 get_pathway_network <- function(organism, top = 500) {
   org <- decoupler_organism(organism)
@@ -166,6 +172,11 @@ get_pathway_network <- function(organism, top = 500) {
 #' @param min_size minimum regulon / footprint size
 #' @return a data.frame (`source`, `score`, `p_value`, `padj`) sorted by
 #'   decreasing absolute score
+#' @examples
+#' net <- get_tf_network("human")
+#' de <- demo_de()
+#' act <- run_activity(de[order(de$padj)[1:1000], ], net, method = "ulm")
+#' head(act)
 #' @export
 run_activity <- function(de, network, method = c("ulm", "mlm"),
                          mor_col = "mor", by = "stat", min_size = 5) {

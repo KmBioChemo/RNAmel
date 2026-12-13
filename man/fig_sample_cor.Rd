@@ -35,3 +35,8 @@ a pheatmap object
 Correlation between samples on the normalized expression scale. Outlier
 samples or unexpected clustering show up here.
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+fig_sample_cor(nc, d$metadata)
+}

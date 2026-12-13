@@ -22,3 +22,4 @@ __pycache__/
 *.pyc
 # example outputs from README / generated-code snippets
 /volcano.pdf
+dev/examples/_tmp/

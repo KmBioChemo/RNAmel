@@ -36,3 +36,9 @@ A thin \pkg{httr2} wrapper around \code{POST /v1/messages}. Uses adaptive
 thinking and returns the assistant's text plus token usage. The API key is
 never logged or stored; supply it per call.
 }
+\examples{
+\dontrun{
+# Needs an Anthropic API key (ANTHROPIC_API_KEY); sends the prompt to the API.
+call_claude("Say hello in one word.")
+}
+}

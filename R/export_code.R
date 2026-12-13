@@ -29,6 +29,18 @@ q_str <- function(x) encodeString(as.character(x), quote = "\"")
 #' @param counts_path,metadata_path paths written into the `read_*` calls
 #' @param generated optional timestamp string to stamp in the header
 #' @return a single character string containing the R script
+#' @examples
+#' d <- demo_data("airway")
+#' store <- contrast_store_upsert(
+#'   list(), "condition: Dex vs Control", demo_de(),
+#'   list(design_var = "condition", treated = "Dex", reference = "Control",
+#'        covariates = "cell", shrink = TRUE, shrink_used = "apeglm",
+#'        min_count = 10, alpha = 0.05))
+#' project <- assemble_project("airway demo", "human", d$counts, d$metadata,
+#'                             contrasts = store)
+#' script <- generate_r_script(project, counts_path = "counts.csv",
+#'                             metadata_path = "metadata.csv")
+#' cat(head(strsplit(script, "\n")[[1]], 12), sep = "\n")
 #' @export
 generate_r_script <- function(project,
                               counts_path = "counts.csv",

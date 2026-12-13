@@ -44,6 +44,12 @@ gsva_symbol_counts <- function(counts_mat, organism) {
 #' @param min_size,max_size gene-set size filters (after intersecting with the
 #'   matrix's genes)
 #' @return a numeric matrix of scores (gene sets x samples)
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' sets <- list(set_a = rownames(nc)[1:60], set_b = rownames(nc)[100:170])
+#' scores <- run_gsva(nc, sets, method = "ssgsea", min_size = 10)
+#' dim(scores)
 #' @export
 run_gsva <- function(counts_mat, gene_sets, method = c("gsva", "ssgsea"),
                      min_size = 5, max_size = 500) {

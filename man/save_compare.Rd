@@ -17,6 +17,15 @@ save_compare(obj, file, fmt = c("pdf", "png", "tiff"), w = 8, h = 6, dpi = 300)
 
 \item{dpi}{resolution (used for PNG/TIFF)}
 }
+\value{
+The output file path, invisibly.
+}
 \description{
 Format-aware export for any object produced by the \link{fig_compare} family.
+}
+\examples{
+p <- fig_volcano_grid(demo_contrasts(), n_label = 0, ncol = 3)
+out <- tempfile(fileext = ".png")
+save_compare(p, out, fmt = "png", w = 8, h = 3, dpi = 100)
+file.exists(out)
 }

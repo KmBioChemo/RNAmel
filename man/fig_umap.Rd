@@ -41,3 +41,8 @@ a plotly object
 \description{
 Interactive UMAP plot of samples
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+fig_umap(nc, d$metadata, n_top = 500, n_neighbors = 4, color_by = "condition")
+}

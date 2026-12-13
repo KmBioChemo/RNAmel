@@ -81,3 +81,8 @@ and optional direction (up/down) annotation. Requires a real counts
 matrix -- the silent simulation from the original app has been removed
 to prevent accidentally publishing fake data.
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+fig_heatmap(nc, demo_de(), d$metadata, n_genes = 25)
+}

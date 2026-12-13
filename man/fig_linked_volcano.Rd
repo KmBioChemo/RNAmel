@@ -22,3 +22,7 @@ a plotly htmlwidget with box/lasso selection enabled
 \description{
 Build a crosstalk-linked plotly volcano
 }
+\examples{
+shared <- crosstalk::SharedData$new(linked_volcano_df(demo_de()), key = ~gene)
+fig_linked_volcano(shared)
+}

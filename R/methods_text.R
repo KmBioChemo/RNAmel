@@ -27,6 +27,16 @@ rank_label <- function(x) {
 #'
 #' @param project a project list (organism, contrasts, enrichment, wgcna)
 #' @return a single character string of prose
+#' @examples
+#' d <- demo_data("airway")
+#' store <- contrast_store_upsert(
+#'   list(), "condition: Dex vs Control", demo_de(),
+#'   list(design_var = "condition", treated = "Dex", reference = "Control",
+#'        covariates = "cell", shrink = TRUE, shrink_used = "apeglm",
+#'        min_count = 10, alpha = 0.05))
+#' project <- assemble_project("airway demo", "human", d$counts, d$metadata,
+#'                             contrasts = store)
+#' cat(generate_methods_text(project))
 #' @export
 generate_methods_text <- function(project) {
   store <- project$contrasts %||% list()

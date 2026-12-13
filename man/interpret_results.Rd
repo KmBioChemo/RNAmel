@@ -44,3 +44,12 @@ the \code{\link[=call_claude]{call_claude()}} result list, with the \code{prompt
 Convenience wrapper: builds the prompt with \code{\link[=build_interpret_prompt]{build_interpret_prompt()}} and
 sends it with \code{\link[=call_claude]{call_claude()}}.
 }
+\examples{
+\dontrun{
+# Needs an Anthropic API key (ANTHROPIC_API_KEY); sends a summary of the
+# results to the API, so run it only on data you are allowed to share.
+interpret_results(demo_de(), enrich = NULL, organism = "human",
+                  contrast_params = list(treated = "Dex", reference = "Control",
+                                         design_var = "condition"))
+}
+}

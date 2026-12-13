@@ -6,6 +6,10 @@
 #' to prevent accidentally publishing fake data.
 #'
 #' @name fig_heatmap
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' fig_heatmap(nc, demo_de(), d$metadata, n_genes = 25)
 NULL
 
 #' Build a DE heatmap

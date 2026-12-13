@@ -37,3 +37,10 @@ extra \code{module} column (only modules with >= 1 enriched term are kept)
 \description{
 Enrich every module against a pathway database
 }
+\examples{
+\donttest{
+wg <- demo_wgcna()$wg
+combined <- enrich_modules(wg, organism = "human", db = "GO", ont = "BP")
+head(combined)
+}
+}

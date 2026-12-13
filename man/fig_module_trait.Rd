@@ -19,3 +19,10 @@ a ggplot2 object
 \description{
 Module-trait correlation heatmap
 }
+\examples{
+w <- demo_wgcna()
+wg <- w$wg
+traits <- build_traits(w$metadata, rownames(wg$MEs))
+mt <- module_trait_cor(wg$MEs, traits)
+fig_module_trait(mt)
+}

@@ -20,6 +20,10 @@ NULL
 #' @param style "raincloud", "beeswarm", or "box"
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' fig_gene_expression(nc, d$metadata, gene = "DUSP1", group_by = "condition")
 #' @export
 fig_gene_expression <- function(counts_mat, metadata, gene, group_by = NULL,
                                 style = c("raincloud", "beeswarm", "box"),
@@ -85,6 +89,8 @@ fig_gene_expression <- function(counts_mat, metadata, gene, group_by = NULL,
 #' @param padj_thr,lfc_thr significance thresholds
 #' @return a data.frame: `gene` plus one factor column per contrast with levels
 #'   Up / Down / NS
+#' @examples
+#' contrast_direction_table(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1)
 #' @export
 contrast_direction_table <- function(contrasts, padj_thr = 0.05, lfc_thr = 1) {
   if (!is.list(contrasts) || length(contrasts) < 2) {
@@ -118,6 +124,8 @@ contrast_direction_table <- function(contrasts, padj_thr = 0.05, lfc_thr = 1) {
 #' @inheritParams contrast_direction_table
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object
+#' @examples
+#' fig_contrast_alluvial(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1)
 #' @export
 fig_contrast_alluvial <- function(contrasts, padj_thr = 0.05, lfc_thr = 1,
                                   mode = c("exploration", "publication")) {

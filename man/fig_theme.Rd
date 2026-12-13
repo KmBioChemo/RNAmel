@@ -19,3 +19,8 @@ Two-mode plotting theme: "exploration" (current style) vs "publication"
 (strict, publication-oriented). All figure functions accept a \code{mode}
 argument and dispatch to the appropriate theme here.
 }
+\examples{
+ggplot2::ggplot(ggplot2::aes(wt, mpg), data = datasets::mtcars) +
+  ggplot2::geom_point() +
+  fig_theme("publication")
+}

@@ -27,3 +27,9 @@ a named list of character vectors (gene set name -> genes)
 \description{
 Fetch MSigDB gene sets for an organism
 }
+\examples{
+\donttest{
+hallmark <- get_gene_sets("human", "H")
+length(hallmark)
+}
+}

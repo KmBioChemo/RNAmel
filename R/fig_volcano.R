@@ -5,6 +5,8 @@
 #' theme mode.
 #'
 #' @name fig_volcano
+#' @examples
+#' fig_volcano(demo_de(), lfc_thr = 1, padj_thr = 0.05, n_label = 10)
 NULL
 
 #' Prepare volcano plot data
@@ -158,6 +160,8 @@ fig_volcano <- function(res,
 #'
 #' @inheritParams fig_volcano
 #' @return a plotly object
+#' @examples
+#' fig_volcano_interactive(demo_de(), lfc_thr = 1, padj_thr = 0.05)
 #' @export
 fig_volcano_interactive <- function(res,
                                     lfc_thr = 1, padj_thr = 0.05,

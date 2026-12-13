@@ -48,3 +48,7 @@ Genes x contrasts heatmap of log2FoldChange, for spotting shared vs.
 contrast-specific transcriptional signatures. Genes absent from a
 contrast are filled with 0 (no change) so clustering stays well-defined.
 }
+\examples{
+con <- demo_contrasts()
+fig_lfc_heatmap(con, n_genes = 30, padj_thr = 0.05, lfc_thr = 1)
+}

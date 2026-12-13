@@ -31,3 +31,9 @@ a ggplot object
 \description{
 Diverging bar chart of top activity scores
 }
+\examples{
+act <- data.frame(source = c("STAT1", "NFKB1", "TP53", "MYC", "SP1", "JUN"),
+                  score = c(4.2, 3.1, -2.6, -3.7, 1.8, -1.2),
+                  padj = c(1e-6, 1e-4, 1e-2, 1e-5, 0.04, 0.2))
+fig_activity_bar(act, n = 6)
+}

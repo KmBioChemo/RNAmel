@@ -5,6 +5,17 @@
 #'
 #' @param id namespace ID
 #' @name mod_volcano
+#' @return `mod_*_ui()` returns the module's UI (a `shiny.tag.list`). `mod_*_server()` is called
+#'     inside a Shiny server function: it registers the module's outputs and, for some
+#'     modules, returns reactive values for other modules to use.
+#' @examples
+#' if (interactive()) {
+#'   ui <- bslib::page_fluid(mod_volcano_ui("volcano"))
+#'   server <- function(input, output, session) {
+#'     mod_volcano_server("volcano", shiny::reactive(demo_de()))
+#'   }
+#'   shiny::shinyApp(ui, server)
+#' }
 NULL
 
 #' @rdname mod_volcano

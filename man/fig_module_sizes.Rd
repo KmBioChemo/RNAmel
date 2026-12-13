@@ -23,3 +23,8 @@ a ggplot2 object
 \description{
 Bars colored by the module's own WGCNA color.
 }
+\examples{
+w <- demo_wgcna()
+wg <- w$wg
+fig_module_sizes(wg)
+}

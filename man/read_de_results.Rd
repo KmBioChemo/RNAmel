@@ -18,3 +18,8 @@ a validated data.frame
 Pre-computed DE results (e.g. from an external DESeq2 / edgeR run).
 Must contain at minimum: gene, log2FoldChange, padj.
 }
+\examples{
+f <- tempfile(fileext = ".csv")
+utils::write.csv(demo_de(), f, row.names = FALSE)
+head(read_de_results(f), 3)
+}

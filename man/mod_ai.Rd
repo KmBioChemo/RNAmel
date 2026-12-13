@@ -34,6 +34,11 @@ contrast's parameter list (design_var / treated / reference)}
 latest interpretation is recorded under \verb{$ai_interpretation} so it can be
 archived in the HTML report}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 Shiny module wrapping the pure \link{ai_interpret} layer. Sends a compact summary
 of the active contrast (top gene names + fold-changes, and the latest
@@ -41,4 +46,15 @@ enrichment terms) to Anthropic's Claude API and renders the returned
 biological narrative. The API key lives only in the session -- it is read
 from a password field or the \code{ANTHROPIC_API_KEY} environment variable, and
 is never written to disk.
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_ai_ui("ai"))
+  server <- function(input, output, session) {
+    settings <- shiny::reactiveVal(list())
+    mod_ai_server("ai", shiny::reactive(demo_de()), shiny::reactive(NULL),
+                  shiny::reactive("human"), shiny::reactive(NULL), settings)
+  }
+  shiny::shinyApp(ui, server)
+}
 }

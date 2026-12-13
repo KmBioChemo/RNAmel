@@ -16,3 +16,8 @@ a ggplot2 theme object
 Slightly larger fonts, friendly margins, designed for screen viewing
 during data exploration. Matches the look of the original app.
 }
+\examples{
+ggplot2::ggplot(ggplot2::aes(wt, mpg), data = datasets::mtcars) +
+  ggplot2::geom_point() +
+  theme_exploration()
+}

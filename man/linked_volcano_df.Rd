@@ -18,3 +18,6 @@ a data.frame with \code{gene}, \code{log2FoldChange}, \code{negLog10P}, \code{pa
 \description{
 Prepare the tidy data frame behind the linked volcano
 }
+\examples{
+head(linked_volcano_df(demo_de(), padj_thr = 0.05, lfc_thr = 1))
+}

@@ -28,3 +28,10 @@ a ggplot2 object
 Per-sample eigengene value for one module, optionally grouped/colored by a
 sample annotation.
 }
+\examples{
+w <- demo_wgcna()
+wg <- w$wg
+mod <- setdiff(unique(wg$modules), "grey")[1]
+groups <- w$metadata$cancer_type[match(rownames(wg$MEs), w$metadata$sample)]
+fig_eigengene(wg, mod, groups = groups)
+}

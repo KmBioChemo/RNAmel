@@ -13,6 +13,12 @@ NULL
 #' @param fmt "pdf", "png" or "tiff"
 #' @param w,h dimensions in inches
 #' @param dpi resolution (used for PNG/TIFF)
+#' @return The output file path, invisibly.
+#' @examples
+#' p <- fig_volcano(demo_de())
+#' out <- tempfile(fileext = ".png")
+#' save_ggplot(p, out, fmt = "png", w = 6, h = 5, dpi = 100)
+#' file.exists(out)
 #' @export
 save_ggplot <- function(p, file, fmt = c("pdf", "png", "tiff"),
                         w = 8, h = 6, dpi = 300) {
@@ -33,6 +39,14 @@ save_ggplot <- function(p, file, fmt = c("pdf", "png", "tiff"),
 #' @param fmt "pdf", "png" or "tiff"
 #' @param w,h dimensions in inches
 #' @param dpi resolution
+#' @return The output file path, invisibly.
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' ph <- fig_heatmap(nc, demo_de(), d$metadata, n_genes = 20)
+#' out <- tempfile(fileext = ".png")
+#' save_pheatmap(ph, out, fmt = "png", w = 6, h = 5, dpi = 100)
+#' file.exists(out)
 #' @export
 save_pheatmap <- function(ph, file, fmt = c("pdf", "png", "tiff"),
                           w = 8, h = 8, dpi = 300) {
@@ -82,6 +96,12 @@ draw_compare <- function(obj) {
 #' @param fmt "pdf", "png" or "tiff"
 #' @param w,h dimensions in inches
 #' @param dpi resolution (used for PNG/TIFF)
+#' @return The output file path, invisibly.
+#' @examples
+#' p <- fig_volcano_grid(demo_contrasts(), n_label = 0, ncol = 3)
+#' out <- tempfile(fileext = ".png")
+#' save_compare(p, out, fmt = "png", w = 8, h = 3, dpi = 100)
+#' file.exists(out)
 #' @export
 save_compare <- function(obj, file, fmt = c("pdf", "png", "tiff"),
                          w = 8, h = 6, dpi = 300) {

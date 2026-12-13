@@ -16,6 +16,9 @@ NULL
 #' @param sft the list returned by [wgcna_pick_power()]
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object (two facets)
+#' @examples
+#' w <- demo_wgcna()
+#' fig_soft_threshold(w$sft)
 #' @export
 fig_soft_threshold <- function(sft, mode = c("exploration", "publication")) {
   mode <- match.arg(mode)
@@ -59,6 +62,12 @@ fig_soft_threshold <- function(sft, mode = c("exploration", "publication")) {
 #' @param mode "exploration" or "publication"
 #' @param text_size size of the in-cell r / p labels
 #' @return a ggplot2 object
+#' @examples
+#' w <- demo_wgcna()
+#' wg <- w$wg
+#' traits <- build_traits(w$metadata, rownames(wg$MEs))
+#' mt <- module_trait_cor(wg$MEs, traits)
+#' fig_module_trait(mt)
 #' @export
 fig_module_trait <- function(mt, mode = c("exploration", "publication"),
                              text_size = 2.6) {
@@ -101,6 +110,10 @@ fig_module_trait <- function(mt, mode = c("exploration", "publication"),
 #' @param include_grey include the unassigned grey module
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object
+#' @examples
+#' w <- demo_wgcna()
+#' wg <- w$wg
+#' fig_module_sizes(wg)
 #' @export
 fig_module_sizes <- function(wg, include_grey = FALSE,
                              mode = c("exploration", "publication")) {
@@ -132,6 +145,12 @@ fig_module_sizes <- function(wg, include_grey = FALSE,
 #'   (`rownames(wg$MEs)`); if named, it is reordered to match
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object
+#' @examples
+#' w <- demo_wgcna()
+#' wg <- w$wg
+#' mod <- setdiff(unique(wg$modules), "grey")[1]
+#' groups <- w$metadata$cancer_type[match(rownames(wg$MEs), w$metadata$sample)]
+#' fig_eigengene(wg, mod, groups = groups)
 #' @export
 fig_eigengene <- function(wg, module, groups = NULL,
                           mode = c("exploration", "publication")) {

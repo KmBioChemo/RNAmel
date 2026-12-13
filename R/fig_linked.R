@@ -15,6 +15,8 @@ NULL
 #' @param padj_thr,lfc_thr significance thresholds used for the color category
 #' @return a data.frame with `gene`, `log2FoldChange`, `negLog10P`, `padj`,
 #'   `significance` ("Up" / "Down" / "NS")
+#' @examples
+#' head(linked_volcano_df(demo_de(), padj_thr = 0.05, lfc_thr = 1))
 #' @export
 linked_volcano_df <- function(de, padj_thr = 0.05, lfc_thr = 1) {
   de <- validate_de_results(de)
@@ -39,6 +41,9 @@ linked_volcano_df <- function(de, padj_thr = 0.05, lfc_thr = 1) {
 #' @param shared a `crosstalk::SharedData` wrapping [linked_volcano_df()] output
 #' @param col_up,col_down,col_ns marker colors per significance category
 #' @return a plotly htmlwidget with box/lasso selection enabled
+#' @examples
+#' shared <- crosstalk::SharedData$new(linked_volcano_df(demo_de()), key = ~gene)
+#' fig_linked_volcano(shared)
 #' @export
 fig_linked_volcano <- function(shared, col_up = "#C0392B",
                                col_down = "#2980B9", col_ns = "#B0B7BF") {

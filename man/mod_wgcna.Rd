@@ -29,8 +29,27 @@ mod_wgcna_server(
 \item{settings_store}{optional \code{reactiveVal} holding a settings list; the
 module records its parameters under \verb{$wgcna} for reproducibility}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 Shiny module wrapping the \link{analysis_wgcna} layer: soft-threshold picking,
 module detection, module-trait correlation, hub genes, eigengene profiles,
 and per-module pathway enrichment (reusing \code{\link[=run_ora]{run_ora()}} from phase 3).
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_wgcna_ui("wgcna"))
+  server <- function(input, output, session) {
+    d <- demo_data("airway")
+    nc <- shiny::reactive(normalize_counts(d$counts, d$metadata, method = "log2cpm"))
+    meta <- shiny::reactive(d$metadata)
+    de <- shiny::reactive(demo_de())
+    settings <- shiny::reactiveVal(list())
+    mod_wgcna_server("wgcna", nc, meta, shiny::reactive("human"), settings)
+  }
+  shiny::shinyApp(ui, server)
+}
 }

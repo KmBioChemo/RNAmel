@@ -72,6 +72,18 @@ enrich_plot_df <- function(df, n = 20) {
 #' @param col_up,col_down colors for positive / negative NES (GSEA only)
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object
+#' @examples
+#' de <- demo_de()
+#' ranks <- rank_genes(de, by = "stat")
+#' sets <- list(UP_A = names(ranks)[1:60], UP_B = names(ranks)[20:90],
+#'              UP_C = names(ranks)[40:110], DOWN_A = rev(names(ranks))[1:60],
+#'              DOWN_B = rev(names(ranks))[30:100])
+#' gsea <- data.frame(pathway = names(sets), pval = c(1e-9, 1e-7, 1e-6, 1e-8, 1e-5),
+#'                    padj = c(1e-8, 1e-6, 1e-5, 1e-7, 1e-4),
+#'                    ES = c(0.7, 0.6, 0.55, -0.65, -0.5),
+#'                    NES = c(2.4, 2.1, 1.9, -2.2, -1.8), size = lengths(sets))
+#' gsea$leadingEdge <- unname(sets)
+#' fig_enrich_dot(gsea, n = 5)
 #' @export
 fig_enrich_dot <- function(df, n = 20,
                            col_up = "#C0392B", col_down = "#2980B9",
@@ -109,6 +121,18 @@ fig_enrich_dot <- function(df, n = 20,
 #'
 #' @inheritParams fig_enrich_dot
 #' @return a ggplot2 object
+#' @examples
+#' de <- demo_de()
+#' ranks <- rank_genes(de, by = "stat")
+#' sets <- list(UP_A = names(ranks)[1:60], UP_B = names(ranks)[20:90],
+#'              UP_C = names(ranks)[40:110], DOWN_A = rev(names(ranks))[1:60],
+#'              DOWN_B = rev(names(ranks))[30:100])
+#' gsea <- data.frame(pathway = names(sets), pval = c(1e-9, 1e-7, 1e-6, 1e-8, 1e-5),
+#'                    padj = c(1e-8, 1e-6, 1e-5, 1e-7, 1e-4),
+#'                    ES = c(0.7, 0.6, 0.55, -0.65, -0.5),
+#'                    NES = c(2.4, 2.1, 1.9, -2.2, -1.8), size = lengths(sets))
+#' gsea$leadingEdge <- unname(sets)
+#' fig_enrich_bar(gsea, n = 5)
 #' @export
 fig_enrich_bar <- function(df, n = 20,
                            col_up = "#C0392B", col_down = "#2980B9",
@@ -149,6 +173,10 @@ fig_enrich_bar <- function(df, n = 20,
 #' @param line_color color of the running enrichment line
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object
+#' @examples
+#' de <- demo_de()
+#' ranks <- rank_genes(de, by = "stat")
+#' fig_gsea_curve(de, names(ranks)[1:60], rank_by = "stat", title = "Example set")
 #' @export
 fig_gsea_curve <- function(res, pathway_genes, rank_by = "stat",
                            title = NULL, line_color = "#1D9E75",

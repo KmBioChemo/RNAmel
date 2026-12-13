@@ -20,3 +20,8 @@ matrix with same dimensions as counts, on the transformed scale
 For visualization (heatmap, PCA). Uses DESeq2::vst when the dataset is
 large enough, otherwise rlog.
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts[1:2000, ], d$metadata, method = "log2cpm")
+dim(nc)
+}

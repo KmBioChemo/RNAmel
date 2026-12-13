@@ -26,3 +26,15 @@ invisibly, the output path
 \description{
 Build a standalone HTML report for an analysis session
 }
+\examples{
+d <- demo_data("airway")
+store <- contrast_store_upsert(
+  list(), "condition: Dex vs Control", demo_de(),
+  list(design_var = "condition", treated = "Dex", reference = "Control",
+       covariates = "cell", shrink = TRUE, shrink_used = "apeglm",
+       min_count = 10, alpha = 0.05))
+project <- assemble_project("airway demo", "human", d$counts, d$metadata,
+                            contrasts = store)
+out <- build_report_html(project, tempfile(fileext = ".html"))
+file.exists(out)
+}

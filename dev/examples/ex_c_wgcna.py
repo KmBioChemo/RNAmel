@@ -1,0 +1,17 @@
+EX = {
+ 'wgcna_datexpr': {"return": None, "code": 'd <- demo_data("airway")\nnc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")\ndatExpr <- wgcna_datexpr(nc, n_genes = 500)\ndim(datExpr)   # samples x genes'},
+ 'wgcna_pick_power': {"return": None, "code": 'w <- demo_wgcna()\nsft <- wgcna_pick_power(w$wg$datExpr, powers = 1:12)\nsft$suggested'},
+ 'run_wgcna': {"return": None, "code": 'w <- demo_wgcna()\nwg <- run_wgcna(w$wg$datExpr, power = w$wg$power, min_module_size = 20)\ntable(wg$modules)'},
+ 'build_traits': {"return": None, "code": 'meta <- data.frame(sample = paste0("s", 1:6),\n                   condition = rep(c("A", "B", "C"), 2),\n                   batch = rep(c("X", "Y"), 3))\nbuild_traits(meta, meta$sample)'},
+ 'module_trait_cor': {"return": None, "code": 'w <- demo_wgcna()\nwg <- w$wg\ntraits <- build_traits(w$metadata, rownames(wg$MEs))\nmt <- module_trait_cor(wg$MEs, traits)\nmt'},
+ 'module_summary': {"return": None, "code": 'w <- demo_wgcna()\nwg <- w$wg\nmodule_summary(wg)'},
+ 'module_gene_list': {"return": None, "code": 'w <- demo_wgcna()\nwg <- w$wg\nlengths(module_gene_list(wg))'},
+ 'hub_genes': {"return": None, "code": 'w <- demo_wgcna()\nwg <- w$wg\nmod <- setdiff(unique(wg$modules), "grey")[1]\nhub_genes(wg, mod, n = 5)'},
+ 'fig_soft_threshold': {"return": None, "code": 'w <- demo_wgcna()\nfig_soft_threshold(w$sft)'},
+ 'fig_module_sizes': {"return": None, "code": 'w <- demo_wgcna()\nwg <- w$wg\nfig_module_sizes(wg)'},
+ 'fig_module_trait': {"return": None, "code": 'w <- demo_wgcna()\nwg <- w$wg\ntraits <- build_traits(w$metadata, rownames(wg$MEs))\nmt <- module_trait_cor(wg$MEs, traits)\nfig_module_trait(mt)'},
+ 'fig_eigengene': {"return": None, "code": 'w <- demo_wgcna()\nwg <- w$wg\nmod <- setdiff(unique(wg$modules), "grey")[1]\ngroups <- w$metadata$cancer_type[match(rownames(wg$MEs), w$metadata$sample)]\nfig_eigengene(wg, mod, groups = groups)'},
+ 'fig_module_network': {"return": None, "code": 'w <- demo_wgcna()\nwg <- w$wg\nmod <- setdiff(unique(wg$modules), "grey")[1]\nfig_module_network(wg, mod, n = 25, min_cor = 0.5)'},
+ 'fig_module_enrichment': {"return": None, "code": 'combined <- do.call(rbind, lapply(c("blue", "brown", "yellow"), function(m) {\n  data.frame(ID = paste0("GO:", m, 1:4), Description = paste(m, "term", 1:4),\n             GeneRatio = "20/300", BgRatio = "100/20000",\n             pvalue = 10^(-(10:7)), padj = 10^(-(9:6)), qvalue = 10^(-(9:6)),\n             Count = c(40L, 30L, 25L, 20L), geneID = "a/b/c", module = m)\n}))\nfig_module_enrichment(combined, max_terms = 8)'},
+ 'enrich_modules': {"return": None, "code": '\\donttest{\nwg <- demo_wgcna()$wg\ncombined <- enrich_modules(wg, organism = "human", db = "GO", ont = "BP")\nhead(combined)\n}'},
+}

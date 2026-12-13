@@ -32,3 +32,9 @@ a ggplot2 / ggraph object
 \description{
 Module co-expression network
 }
+\examples{
+w <- demo_wgcna()
+wg <- w$wg
+mod <- setdiff(unique(wg$modules), "grey")[1]
+fig_module_network(wg, mod, n = 25, min_cor = 0.5)
+}

@@ -22,3 +22,10 @@ Module-trait correlation
 Many correlations are tested at once, so \code{padj} applies BH
 correction across all module x trait cells; prefer it over raw \code{p}.
 }
+\examples{
+w <- demo_wgcna()
+wg <- w$wg
+traits <- build_traits(w$metadata, rownames(wg$MEs))
+mt <- module_trait_cor(wg$MEs, traits)
+mt
+}

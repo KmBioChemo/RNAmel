@@ -11,6 +11,14 @@ launch_app(port = NULL, launch_browser = TRUE)
 
 \item{launch_browser}{if TRUE, open in default browser}
 }
+\value{
+Called for its side effect (starts the app); returns the value of \code{\link[=run_app]{run_app()}}.
+}
 \description{
 Alias for \code{\link[=run_app]{run_app()}}
+}
+\examples{
+if (interactive()) {
+  launch_app()
+}
 }

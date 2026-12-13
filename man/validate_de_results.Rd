@@ -16,3 +16,6 @@ invisibly returns the validated data.frame; throws on invalid
 Required columns: \code{gene}, \code{log2FoldChange}, \code{padj}. Additional columns
 (baseMean, pvalue, lfcSE, stat) are kept if present.
 }
+\examples{
+validate_de_results(demo_de())
+}

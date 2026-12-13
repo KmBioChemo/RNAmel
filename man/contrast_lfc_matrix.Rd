@@ -20,3 +20,7 @@ Builds a matrix whose rows are genes and columns are contrasts, filled
 with log2FoldChange values. Genes absent from a contrast (e.g. filtered
 out by independent filtering) get \code{NA}.
 }
+\examples{
+con <- demo_contrasts()
+contrast_lfc_matrix(con, genes = head(con[[1]]$gene, 6))
+}

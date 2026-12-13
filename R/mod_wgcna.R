@@ -6,6 +6,22 @@
 #'
 #' @param id namespace ID
 #' @name mod_wgcna
+#' @return `mod_*_ui()` returns the module's UI (a `shiny.tag.list`). `mod_*_server()` is called
+#'     inside a Shiny server function: it registers the module's outputs and, for some
+#'     modules, returns reactive values for other modules to use.
+#' @examples
+#' if (interactive()) {
+#'   ui <- bslib::page_fluid(mod_wgcna_ui("wgcna"))
+#'   server <- function(input, output, session) {
+#'     d <- demo_data("airway")
+#'     nc <- shiny::reactive(normalize_counts(d$counts, d$metadata, method = "log2cpm"))
+#'     meta <- shiny::reactive(d$metadata)
+#'     de <- shiny::reactive(demo_de())
+#'     settings <- shiny::reactiveVal(list())
+#'     mod_wgcna_server("wgcna", nc, meta, shiny::reactive("human"), settings)
+#'   }
+#'   shiny::shinyApp(ui, server)
+#' }
 NULL
 
 #' @rdname mod_wgcna

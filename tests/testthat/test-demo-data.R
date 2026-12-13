@@ -47,3 +47,33 @@ test_that("TCGA demo has the expected complex multi-group structure", {
   # gene IDs are symbols, so a canonical cancer gene is present
   expect_true("TP53" %in% rownames(counts))
 })
+
+test_that("demo_data() returns matching counts and metadata for both datasets", {
+  a <- demo_data("airway")
+  expect_named(a, c("counts", "metadata"))
+  expect_true(is.matrix(a$counts) || is.data.frame(a$counts))
+  expect_equal(ncol(a$counts), nrow(a$metadata))
+  expect_setequal(colnames(a$counts), a$metadata[[1]])
+
+  tc <- demo_data("tcga")
+  expect_equal(ncol(tc$counts), nrow(tc$metadata))
+  expect_error(demo_data("nope"))
+})
+
+test_that("demo_de() and demo_contrasts() ship precomputed DE tables", {
+  de <- demo_de()
+  expect_true(all(c("gene", "baseMean", "log2FoldChange", "padj") %in% colnames(de)))
+  expect_gt(sum(de$padj < 0.05, na.rm = TRUE), 100)
+  expect_no_error(validate_de_results(de))
+
+  con <- demo_contrasts()
+  expect_length(con, 3)
+  expect_true(all(vapply(con, function(x) "log2FoldChange" %in% colnames(x), TRUE)))
+})
+
+test_that("demo_wgcna() ships a precomputed WGCNA object", {
+  w <- demo_wgcna()
+  expect_named(w, c("wg", "sft", "metadata"))
+  expect_true(all(c("modules", "MEs", "datExpr", "power") %in% names(w$wg)))
+  expect_gte(length(setdiff(unique(w$wg$modules), "grey")), 2)
+})

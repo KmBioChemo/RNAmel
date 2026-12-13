@@ -50,3 +50,6 @@ a plotly object
 Same data as \code{\link[=fig_volcano]{fig_volcano()}} but rendered as a plotly figure with hover
 tooltips and zoom. Always uses exploration-style sizing.
 }
+\examples{
+fig_volcano_interactive(demo_de(), lfc_thr = 1, padj_thr = 0.05)
+}

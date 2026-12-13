@@ -17,6 +17,15 @@ save_ggplot(p, file, fmt = c("pdf", "png", "tiff"), w = 8, h = 6, dpi = 300)
 
 \item{dpi}{resolution (used for PNG/TIFF)}
 }
+\value{
+The output file path, invisibly.
+}
 \description{
 Save a ggplot to disk
+}
+\examples{
+p <- fig_volcano(demo_de())
+out <- tempfile(fileext = ".png")
+save_ggplot(p, out, fmt = "png", w = 6, h = 5, dpi = 100)
+file.exists(out)
 }

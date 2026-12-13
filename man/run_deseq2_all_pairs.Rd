@@ -49,3 +49,10 @@ contrast-based (\code{normal}/\code{ashr}), since apeglm requires a model coeffi
 matching the pair. Each returned table carries an \code{attr(., "pair")} with the
 \code{treated} / \code{reference} levels.
 }
+\examples{
+d <- demo_data("airway")
+res <- run_deseq2_all_pairs(d$counts[1:1500, ], d$metadata,
+                            design = ~ condition, shrink = FALSE)
+names(res)
+head(res[[1]], 3)
+}

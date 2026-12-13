@@ -26,3 +26,7 @@ a character vector of gene IDs passing the thresholds
 \description{
 Significant genes of a single contrast
 }
+\examples{
+con <- demo_contrasts()
+head(contrast_sig_genes(con[[1]], padj_thr = 0.05, lfc_thr = 1, direction = "up"))
+}

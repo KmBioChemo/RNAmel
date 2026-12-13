@@ -18,3 +18,8 @@ to feed \code{\link[=run_ora]{run_ora()}} for module-to-pathway enrichment
 \description{
 Module gene lists
 }
+\examples{
+w <- demo_wgcna()
+wg <- w$wg
+lengths(module_gene_list(wg))
+}

@@ -49,12 +49,12 @@ Imports:
     DESeq2,
     SummarizedExperiment,
     matrixStats,
-    grid
+    grid,
+    withr
 Suggests:
     testthat (>= 3.0.0),
     shinytest2,
     chromote,
-    withr,
     httr2,
     apeglm,
     ashr,

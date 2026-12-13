@@ -30,3 +30,8 @@ a \pkg{ComplexHeatmap} UpSet object; prints as a figure
 Intersection plot via \pkg{ComplexHeatmap}'s UpSet implementation.
 Scales to many contrasts where a Venn diagram cannot.
 }
+\examples{
+sets <- contrast_sig_sets(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1,
+                         direction = "either")
+fig_upset(sets)
+}

@@ -18,3 +18,7 @@ a ggplot2 object (two facets)
 Scale-free topology fit (signed R^2) and mean connectivity vs. power, with
 the R^2 target line and the suggested power highlighted.
 }
+\examples{
+w <- demo_wgcna()
+fig_soft_threshold(w$sft)
+}

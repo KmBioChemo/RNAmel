@@ -5,6 +5,10 @@
 #' argument and dispatch to the appropriate theme here.
 #'
 #' @name fig_theme
+#' @examples
+#' ggplot2::ggplot(ggplot2::aes(wt, mpg), data = datasets::mtcars) +
+#'   ggplot2::geom_point() +
+#'   fig_theme("publication")
 NULL
 
 #' Publication-ready ggplot2 theme
@@ -15,6 +19,10 @@ NULL
 #'
 #' @param base_size base font size (default 8 pt -- journal-friendly)
 #' @return a ggplot2 theme object
+#' @examples
+#' ggplot2::ggplot(ggplot2::aes(wt, mpg), data = datasets::mtcars) +
+#'   ggplot2::geom_point() +
+#'   theme_publication()
 #' @export
 theme_publication <- function(base_size = 8) {
   ggplot2::theme_classic(base_size = base_size, base_family = "Helvetica") +
@@ -52,6 +60,10 @@ theme_publication <- function(base_size = 8) {
 #'
 #' @param base_size base font size
 #' @return a ggplot2 theme object
+#' @examples
+#' ggplot2::ggplot(ggplot2::aes(wt, mpg), data = datasets::mtcars) +
+#'   ggplot2::geom_point() +
+#'   theme_exploration()
 #' @export
 theme_exploration <- function(base_size = 13) {
   ink <- "#1f2d3a"; muted <- "#7c8a94"

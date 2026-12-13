@@ -41,6 +41,18 @@ empty_project <- function(name = "untitled") {
 #' @param project a project list (from [empty_project()] or session)
 #' @param path file path (will get .rnaflow.rds extension if missing)
 #' @return invisibly returns the path written to
+#' @examples
+#' d <- demo_data("airway")
+#' store <- contrast_store_upsert(
+#'   list(), "condition: Dex vs Control", demo_de(),
+#'   list(design_var = "condition", treated = "Dex", reference = "Control",
+#'        covariates = "cell", shrink = TRUE, shrink_used = "apeglm",
+#'        min_count = 10, alpha = 0.05))
+#' project <- assemble_project("airway demo", "human", d$counts, d$metadata,
+#'                             contrasts = store)
+#' f <- tempfile(fileext = ".rnaflow.rds")
+#' save_project(project, f)
+#' file.exists(f)
 #' @export
 save_project <- function(project, path) {
   if (!grepl("\\.rnaflow\\.rds$", path)) {
@@ -55,6 +67,19 @@ save_project <- function(project, path) {
 #'
 #' @param path file path
 #' @return the project list
+#' @examples
+#' d <- demo_data("airway")
+#' store <- contrast_store_upsert(
+#'   list(), "condition: Dex vs Control", demo_de(),
+#'   list(design_var = "condition", treated = "Dex", reference = "Control",
+#'        covariates = "cell", shrink = TRUE, shrink_used = "apeglm",
+#'        min_count = 10, alpha = 0.05))
+#' project <- assemble_project("airway demo", "human", d$counts, d$metadata,
+#'                             contrasts = store)
+#' f <- tempfile(fileext = ".rnaflow.rds")
+#' save_project(project, f)
+#' loaded <- load_project(f)
+#' loaded$name
 #' @export
 load_project <- function(path) {
   if (!file.exists(path)) {
@@ -87,6 +112,16 @@ load_project <- function(path) {
 #' @param settings optional list with `enrichment` / `wgcna` parameter records
 #'   (captured by the Enrichment / Network tabs) for exact reproducibility
 #' @return a project list
+#' @examples
+#' d <- demo_data("airway")
+#' store <- contrast_store_upsert(
+#'   list(), "condition: Dex vs Control", demo_de(),
+#'   list(design_var = "condition", treated = "Dex", reference = "Control",
+#'        covariates = "cell", shrink = TRUE, shrink_used = "apeglm",
+#'        min_count = 10, alpha = 0.05))
+#' project <- assemble_project("airway demo", "human", d$counts, d$metadata,
+#'                             contrasts = store)
+#' names(project)
 #' @export
 assemble_project <- function(name, organism = NA_character_,
                              counts = NULL, metadata = NULL,
@@ -123,6 +158,10 @@ assemble_project <- function(name, organism = NA_character_,
 #' @param params named list of parameters used to compute the contrast
 #' @param created optional timestamp (defaults to now)
 #' @return the updated store
+#' @examples
+#' store <- contrast_store_upsert(list(), "Dex vs Control", demo_de(),
+#'                                params = list(padj = 0.05, lfc = 1))
+#' names(store)
 #' @export
 contrast_store_upsert <- function(store, label, results, params = list(),
                                   created = Sys.time()) {

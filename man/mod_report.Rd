@@ -19,8 +19,25 @@ mod_report_server(id, data_mod, contrast_store, settings_store = NULL)
 
 \item{settings_store}{optional \code{reactiveVal} with enrichment / WGCNA settings}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 Exports the session as a reproducible R script and a self-contained HTML
 report, and shows the package versions used. Wraps \code{\link[=generate_r_script]{generate_r_script()}}
 and \code{\link[=build_report_html]{build_report_html()}}.
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_data_ui("data"), mod_report_ui("report"))
+  server <- function(input, output, session) {
+    data_mod <- mod_data_server("data")
+    store <- shiny::reactiveVal(list())
+    settings <- shiny::reactiveVal(list())
+    mod_report_server("report", data_mod, store, settings)
+  }
+  shiny::shinyApp(ui, server)
+}
 }

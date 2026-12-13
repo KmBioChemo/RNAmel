@@ -37,3 +37,11 @@ Run GSEA (fgsea) on DE results
 this; a script that passes Ensembl/Entrez IDs against symbol-keyed sets
 will match nothing. Use \code{\link[=ids_to_symbols]{ids_to_symbols()}} / \code{\link[=map_de_to_symbols]{map_de_to_symbols()}} first.
 }
+\examples{
+de <- demo_de()
+ranks <- rank_genes(de, by = "stat")
+sets <- list(TOP_UP = names(ranks)[1:80],
+             TOP_DOWN = names(ranks)[(length(ranks) - 79):length(ranks)],
+             MIDDLE = names(ranks)[1400:1480])
+run_gsea(de, sets, rank_by = "stat", min_size = 10, eps = 1e-3)
+}

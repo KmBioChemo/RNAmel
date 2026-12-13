@@ -43,3 +43,11 @@ Draws the \code{\link[=run_gsva]{run_gsva()}} score matrix (gene sets x samples)
 heatmap, keeping the most variable sets and optionally annotating samples by
 a metadata group.
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+sets <- list(set_a = rownames(nc)[1:60], set_b = rownames(nc)[100:170],
+             set_c = rownames(nc)[300:380])
+scores <- run_gsva(nc, sets, method = "ssgsea", min_size = 10)
+fig_gsva_heatmap(scores, d$metadata, group_by = "condition", n_top = 3)
+}

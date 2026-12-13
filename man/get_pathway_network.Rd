@@ -20,3 +20,7 @@ unavailable or fails, it falls back to the human PROGENy network bundled
 with the package (top 500 responsive genes per pathway), so pathway
 activity inference keeps working fully offline.
 }
+\examples{
+net <- get_pathway_network("human", top = 100)
+head(net)
+}

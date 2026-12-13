@@ -33,3 +33,8 @@ a plotly scatter3d object
 \description{
 Interactive 3D PCA plot (PC1 / PC2 / PC3)
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+fig_pca_3d(nc, d$metadata, n_top = 500, color_by = "condition")
+}

@@ -15,3 +15,8 @@ a data.frame (module, n_genes) sorted by size, grey last
 \description{
 Per-module summary table
 }
+\examples{
+w <- demo_wgcna()
+wg <- w$wg
+module_summary(wg)
+}

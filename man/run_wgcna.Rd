@@ -34,3 +34,8 @@ eigengenes, samples x modules), \code{power}, \code{n_samples}, \code{datExpr},
 \description{
 Detect co-expression modules
 }
+\examples{
+w <- demo_wgcna()
+wg <- run_wgcna(w$wg$datExpr, power = w$wg$power, min_module_size = 20)
+table(wg$modules)
+}

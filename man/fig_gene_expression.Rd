@@ -33,3 +33,8 @@ a ggplot2 object
 Plots one gene's normalized expression across a metadata grouping as a
 raincloud (half-eye + jittered points), a beeswarm, or a box + jitter.
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+fig_gene_expression(nc, d$metadata, gene = "DUSP1", group_by = "condition")
+}

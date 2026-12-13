@@ -35,3 +35,8 @@ Principal component analysis from a counts (typically VST/rlog-normalized)
 matrix. Supports interactive (plotly) and static (ggplot) outputs, both
 colored by a metadata variable.
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+fig_pca(nc, d$metadata, n_top = 500, color_by = "condition")
+}

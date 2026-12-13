@@ -5,6 +5,10 @@
 #' colored by a metadata variable.
 #'
 #' @name fig_pca
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' fig_pca(nc, d$metadata, n_top = 500, color_by = "condition")
 NULL
 
 #' Compute PCA scores
@@ -16,6 +20,11 @@ NULL
 #' @param n_top number of top-variance genes to use
 #' @return list with `scores` (data.frame: PC1, PC2, PC3, sample),
 #'   `pct` (numeric vector of % variance), and `n_used` (genes actually used)
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' pc <- compute_pca(nc, n_top = 500)
+#' names(pc)
 #' @export
 compute_pca <- function(counts_mat, n_top = 500) {
   if (ncol(counts_mat) < 3) {

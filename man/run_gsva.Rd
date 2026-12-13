@@ -30,3 +30,10 @@ a numeric matrix of scores (gene sets x samples)
 \description{
 Compute per-sample gene-set scores
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+sets <- list(set_a = rownames(nc)[1:60], set_b = rownames(nc)[100:170])
+scores <- run_gsva(nc, sets, method = "ssgsea", min_size = 10)
+dim(scores)
+}

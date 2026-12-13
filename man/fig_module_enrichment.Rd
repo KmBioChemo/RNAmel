@@ -23,3 +23,12 @@ a ggplot2 object
 \description{
 Module x pathway enrichment dotplot
 }
+\examples{
+combined <- do.call(rbind, lapply(c("blue", "brown", "yellow"), function(m) {
+  data.frame(ID = paste0("GO:", m, 1:4), Description = paste(m, "term", 1:4),
+             GeneRatio = "20/300", BgRatio = "100/20000",
+             pvalue = 10^(-(10:7)), padj = 10^(-(9:6)), qvalue = 10^(-(9:6)),
+             Count = c(40L, 30L, 25L, 20L), geneID = "a/b/c", module = m)
+}))
+fig_module_enrichment(combined, max_terms = 8)
+}

@@ -9,6 +9,19 @@
 #'
 #' @param id namespace ID
 #' @name mod_ai
+#' @return `mod_*_ui()` returns the module's UI (a `shiny.tag.list`). `mod_*_server()` is called
+#'     inside a Shiny server function: it registers the module's outputs and, for some
+#'     modules, returns reactive values for other modules to use.
+#' @examples
+#' if (interactive()) {
+#'   ui <- bslib::page_fluid(mod_ai_ui("ai"))
+#'   server <- function(input, output, session) {
+#'     settings <- shiny::reactiveVal(list())
+#'     mod_ai_server("ai", shiny::reactive(demo_de()), shiny::reactive(NULL),
+#'                   shiny::reactive("human"), shiny::reactive(NULL), settings)
+#'   }
+#'   shiny::shinyApp(ui, server)
+#' }
 NULL
 
 #' @rdname mod_ai

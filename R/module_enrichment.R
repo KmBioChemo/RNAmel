@@ -20,6 +20,12 @@ NULL
 #' @param min_size,max_size gene-set size filters
 #' @return a tidy data.frame combining the per-module ORA tables, with an
 #'   extra `module` column (only modules with >= 1 enriched term are kept)
+#' @examples
+#' \donttest{
+#' wg <- demo_wgcna()$wg
+#' combined <- enrich_modules(wg, organism = "human", db = "GO", ont = "BP")
+#' head(combined)
+#' }
 #' @export
 enrich_modules <- function(wg, organism, db = c("GO", "KEGG", "Reactome"),
                            ont = c("BP", "MF", "CC"), n_per = 5,
@@ -67,6 +73,14 @@ enrich_modules <- function(wg, organism, db = c("GO", "KEGG", "Reactome"),
 #' @param max_terms maximum number of distinct terms (rows) to display
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object
+#' @examples
+#' combined <- do.call(rbind, lapply(c("blue", "brown", "yellow"), function(m) {
+#'   data.frame(ID = paste0("GO:", m, 1:4), Description = paste(m, "term", 1:4),
+#'              GeneRatio = "20/300", BgRatio = "100/20000",
+#'              pvalue = 10^(-(10:7)), padj = 10^(-(9:6)), qvalue = 10^(-(9:6)),
+#'              Count = c(40L, 30L, 25L, 20L), geneID = "a/b/c", module = m)
+#' }))
+#' fig_module_enrichment(combined, max_terms = 8)
 #' @export
 fig_module_enrichment <- function(combined, max_terms = 25,
                                   mode = c("exploration", "publication")) {

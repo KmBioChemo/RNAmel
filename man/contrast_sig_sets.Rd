@@ -27,3 +27,8 @@ a named list of character vectors (one per contrast)
 Applies \code{\link[=contrast_sig_genes]{contrast_sig_genes()}} to every contrast in a named list. The
 result feeds \code{\link[=fig_venn]{fig_venn()}} and \code{\link[=fig_upset]{fig_upset()}}.
 }
+\examples{
+sets <- contrast_sig_sets(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1,
+                          direction = "either")
+lengths(sets)
+}

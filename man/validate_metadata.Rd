@@ -21,3 +21,7 @@ Metadata must be a data.frame with at least 2 columns. The first column
 is treated as the sample identifier (must match counts column names);
 subsequent columns are sample annotations (condition, batch, etc.).
 }
+\examples{
+d <- demo_data("airway")
+validate_metadata(d$metadata, counts_samples = colnames(d$counts))
+}

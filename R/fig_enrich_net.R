@@ -57,6 +57,18 @@ enrich_network_data <- function(df, n = 30) {
 #' @param label_n number of top nodes (by score magnitude) to label
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 / ggraph object
+#' @examples
+#' de <- demo_de()
+#' ranks <- rank_genes(de, by = "stat")
+#' sets <- list(UP_A = names(ranks)[1:60], UP_B = names(ranks)[20:90],
+#'              UP_C = names(ranks)[40:110], DOWN_A = rev(names(ranks))[1:60],
+#'              DOWN_B = rev(names(ranks))[30:100])
+#' gsea <- data.frame(pathway = names(sets), pval = c(1e-9, 1e-7, 1e-6, 1e-8, 1e-5),
+#'                    padj = c(1e-8, 1e-6, 1e-5, 1e-7, 1e-4),
+#'                    ES = c(0.7, 0.6, 0.55, -0.65, -0.5),
+#'                    NES = c(2.4, 2.1, 1.9, -2.2, -1.8), size = lengths(sets))
+#' gsea$leadingEdge <- unname(sets)
+#' fig_enrich_map(gsea, n = 5, min_similarity = 0.1)
 #' @export
 fig_enrich_map <- function(df, n = 30, min_similarity = 0.2, label_n = 12,
                            mode = c("exploration", "publication")) {
@@ -137,6 +149,18 @@ fig_enrich_map <- function(df, n = 30, min_similarity = 0.2, label_n = 12,
 #' @param n number of top terms (by padj) to include
 #' @param min_similarity minimum Jaccard similarity to draw an edge
 #' @return a visNetwork htmlwidget
+#' @examples
+#' de <- demo_de()
+#' ranks <- rank_genes(de, by = "stat")
+#' sets <- list(UP_A = names(ranks)[1:60], UP_B = names(ranks)[20:90],
+#'              UP_C = names(ranks)[40:110], DOWN_A = rev(names(ranks))[1:60],
+#'              DOWN_B = rev(names(ranks))[30:100])
+#' gsea <- data.frame(pathway = names(sets), pval = c(1e-9, 1e-7, 1e-6, 1e-8, 1e-5),
+#'                    padj = c(1e-8, 1e-6, 1e-5, 1e-7, 1e-4),
+#'                    ES = c(0.7, 0.6, 0.55, -0.65, -0.5),
+#'                    NES = c(2.4, 2.1, 1.9, -2.2, -1.8), size = lengths(sets))
+#' gsea$leadingEdge <- unname(sets)
+#' fig_enrich_visnet(gsea, n = 5, min_similarity = 0.1)
 #' @export
 fig_enrich_visnet <- function(df, n = 30, min_similarity = 0.2) {
   if (!requireNamespace("visNetwork", quietly = TRUE)) {
@@ -210,6 +234,18 @@ fig_enrich_visnet <- function(df, n = 30, min_similarity = 0.2) {
 #' @param rank_by ranking metric passed to [rank_genes()]
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object
+#' @examples
+#' de <- demo_de()
+#' ranks <- rank_genes(de, by = "stat")
+#' sets <- list(UP_A = names(ranks)[1:60], UP_B = names(ranks)[20:90],
+#'              UP_C = names(ranks)[40:110], DOWN_A = rev(names(ranks))[1:60],
+#'              DOWN_B = rev(names(ranks))[30:100])
+#' gsea <- data.frame(pathway = names(sets), pval = c(1e-9, 1e-7, 1e-6, 1e-8, 1e-5),
+#'                    padj = c(1e-8, 1e-6, 1e-5, 1e-7, 1e-4),
+#'                    ES = c(0.7, 0.6, 0.55, -0.65, -0.5),
+#'                    NES = c(2.4, 2.1, 1.9, -2.2, -1.8), size = lengths(sets))
+#' gsea$leadingEdge <- unname(sets)
+#' fig_gsea_ridge(de, setNames(gsea$leadingEdge, gsea$pathway), gsea, n = 5)
 #' @export
 fig_gsea_ridge <- function(res, gene_sets, gsea, n = 15, rank_by = "stat",
                            mode = c("exploration", "publication")) {

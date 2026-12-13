@@ -33,3 +33,8 @@ timestamp. Re-adding an existing label updates that entry in place
 (keeping its position), so re-running the same contrast refreshes it
 rather than duplicating it.
 }
+\examples{
+store <- contrast_store_upsert(list(), "Dex vs Control", demo_de(),
+                               params = list(padj = 0.05, lfc = 1))
+names(store)
+}

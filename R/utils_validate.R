@@ -18,6 +18,9 @@ NULL
 #' @param strict if TRUE, enforce integer counts (required for DESeq2)
 #' @return invisibly returns the counts coerced to a numeric matrix;
 #'   throws an error with a clear message if invalid.
+#' @examples
+#' d <- demo_data("airway")
+#' validate_counts(d$counts)
 #' @export
 validate_counts <- function(counts, strict = TRUE) {
   if (is.null(counts)) {
@@ -92,6 +95,9 @@ validate_counts <- function(counts, strict = TRUE) {
 #'   the counts matrix; if provided, checks for overlap
 #' @return invisibly returns the metadata (data.frame, sample column coerced
 #'   to character); throws on invalid input
+#' @examples
+#' d <- demo_data("airway")
+#' validate_metadata(d$metadata, counts_samples = colnames(d$counts))
 #' @export
 validate_metadata <- function(metadata, counts_samples = NULL) {
   if (is.null(metadata)) {
@@ -160,6 +166,8 @@ coerce_numeric_col <- function(x, col) {
 #'
 #' @param res a data.frame of DE results
 #' @return invisibly returns the validated data.frame; throws on invalid
+#' @examples
+#' validate_de_results(demo_de())
 #' @export
 validate_de_results <- function(res) {
   if (is.null(res)) stop("DE results are NULL.", call. = FALSE)

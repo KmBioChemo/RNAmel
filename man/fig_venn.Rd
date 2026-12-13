@@ -31,3 +31,8 @@ an \pkg{eulerr} plot object (grid grob); prints as a figure
 Area-proportional Euler/Venn diagram via the \pkg{eulerr} package. Use
 for 2-4 contrasts; for more, prefer \code{\link[=fig_upset]{fig_upset()}}.
 }
+\examples{
+sets <- contrast_sig_sets(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1,
+                         direction = "either")
+fig_venn(sets)
+}

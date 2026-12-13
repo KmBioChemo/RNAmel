@@ -20,8 +20,24 @@ store. When supplied, each successful DESeq2 run is added to (or updated
 in) the store under a \code{"<var>: <treated> vs <reference>"} label, enabling
 the multi-contrast comparison view.}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 UI + server for running DESeq2 from counts + metadata. Lets the user
 pick the design variable, contrast levels, and shrinkage options.
 Returns a reactive holding the tidy results data.frame.
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_data_ui("data"), mod_de_ui("de"))
+  server <- function(input, output, session) {
+    data_mod <- mod_data_server("data")
+    store <- shiny::reactiveVal(list())
+    mod_de_server("de", data_mod, store)
+  }
+  shiny::shinyApp(ui, server)
+}
 }

@@ -20,8 +20,24 @@ mod_enrich_server(id, de_reactive, organism_reactive, settings_store = NULL)
 \item{settings_store}{optional \code{reactiveVal} holding a settings list; the
 last enrichment run is recorded under \verb{$enrichment} for reproducibility}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 Shiny module wrapping the \link{analysis_enrich} layer. Runs GSEA (against
 MSigDB collections) or ORA (GO / KEGG / Reactome) on the active contrast,
 and renders dotplot / bar / GSEA curve plus a results table.
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_enrich_ui("enrich"))
+  server <- function(input, output, session) {
+    settings <- shiny::reactiveVal(list())
+    mod_enrich_server("enrich", shiny::reactive(demo_de()),
+                      shiny::reactive("human"), settings)
+  }
+  shiny::shinyApp(ui, server)
+}
 }

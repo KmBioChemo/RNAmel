@@ -15,3 +15,14 @@ a single character string of prose
 \description{
 Generate a Methods paragraph for an analysis
 }
+\examples{
+d <- demo_data("airway")
+store <- contrast_store_upsert(
+  list(), "condition: Dex vs Control", demo_de(),
+  list(design_var = "condition", treated = "Dex", reference = "Control",
+       covariates = "cell", shrink = TRUE, shrink_used = "apeglm",
+       min_count = 10, alpha = 0.05))
+project <- assemble_project("airway demo", "human", d$counts, d$metadata,
+                            contrasts = store)
+cat(generate_methods_text(project))
+}

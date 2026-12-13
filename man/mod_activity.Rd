@@ -21,9 +21,25 @@ mod_activity_server(id, de_reactive, organism_reactive, settings_store = NULL)
 last activity run is recorded under \verb{$activity} (type, method, ranking,
 organism, and the result table) so a saved project keeps it}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 Shiny module wrapping the pure \link{analysis_decoupler} layer. Infers
 transcription-factor (CollecTRI) or pathway (PROGENy) activity for the
 active contrast with \pkg{decoupleR} and renders a diverging bar chart plus
 a results table.
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_activity_ui("activity"))
+  server <- function(input, output, session) {
+    settings <- shiny::reactiveVal(list())
+    mod_activity_server("activity", shiny::reactive(demo_de()),
+                        shiny::reactive("human"), settings)
+  }
+  shiny::shinyApp(ui, server)
+}
 }

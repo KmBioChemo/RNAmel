@@ -22,3 +22,9 @@ a data.frame (sample ID in column 1)
 \description{
 Read sample metadata from a file
 }
+\examples{
+cf <- system.file("extdata", "demo_airway_counts.csv", package = "RNAmel")
+mf <- system.file("extdata", "demo_airway_metadata.csv", package = "RNAmel")
+counts <- read_counts(cf)
+read_metadata(mf, counts_samples = colnames(counts))
+}

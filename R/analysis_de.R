@@ -181,6 +181,12 @@ run_deseq2 <- function(counts, metadata,
 #' @param shrink_type contrast-compatible shrinkage estimator
 #' @return a named list of tidy DE data.frames, keyed by
 #'   "<design_var>: <treated> vs <reference>"
+#' @examples
+#' d <- demo_data("airway")
+#' res <- run_deseq2_all_pairs(d$counts[1:1500, ], d$metadata,
+#'                             design = ~ condition, shrink = FALSE)
+#' names(res)
+#' head(res[[1]], 3)
 #' @export
 run_deseq2_all_pairs <- function(counts, meta, design, design_var = NULL,
                                  shrink = TRUE,
@@ -298,6 +304,10 @@ restrict_to_contrast <- function(counts, metadata, params) {
 #' @param metadata sample metadata
 #' @param method one of "vst" (default), "rlog", "log2cpm"
 #' @return matrix with same dimensions as counts, on the transformed scale
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts[1:2000, ], d$metadata, method = "log2cpm")
+#' dim(nc)
 #' @export
 normalize_counts <- function(counts, metadata = NULL,
                              method = c("vst", "rlog", "log2cpm")) {

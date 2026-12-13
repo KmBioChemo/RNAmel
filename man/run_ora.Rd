@@ -37,3 +37,11 @@ BgRatio, pvalue, padj, qvalue, Count, geneID (possibly zero rows)
 \description{
 Run over-representation analysis (ORA)
 }
+\examples{
+\donttest{
+de <- demo_de()
+up <- de$gene[which(de$padj < 0.05 & de$log2FoldChange > 1)]
+ora <- run_ora(up, organism = "human", db = "GO", ont = "BP", universe = de$gene)
+head(ora)
+}
+}

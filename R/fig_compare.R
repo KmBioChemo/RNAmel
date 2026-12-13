@@ -25,6 +25,10 @@ COMPARE_FILLS <- c("#1D9E75", "#C0392B", "#2980B9", "#E67E22", "#8E44AD")
 #' @param show_counts annotate regions with gene counts
 #' @param show_percent also annotate regions with percentages
 #' @return an \pkg{eulerr} plot object (grid grob); prints as a figure
+#' @examples
+#' sets <- contrast_sig_sets(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1,
+#'                          direction = "either")
+#' fig_venn(sets)
 #' @export
 fig_venn <- function(sets, fill = COMPARE_FILLS, alpha = 0.55,
                      show_counts = TRUE, show_percent = FALSE) {
@@ -66,6 +70,10 @@ fig_venn <- function(sets, fill = COMPARE_FILLS, alpha = 0.55,
 #'   (default) uses ComplexHeatmap's default. Increase it when the set-size
 #'   bars look compressed next to a wide intersection matrix.
 #' @return a \pkg{ComplexHeatmap} UpSet object; prints as a figure
+#' @examples
+#' sets <- contrast_sig_sets(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1,
+#'                          direction = "either")
+#' fig_upset(sets)
 #' @export
 fig_upset <- function(sets, min_size = 1, sort_by = c("size", "degree"),
                       set_size_width = NULL) {
@@ -115,6 +123,8 @@ fig_upset <- function(sets, min_size = 1, sort_by = c("size", "degree"),
 #' @param pt_size point size
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object (faceted)
+#' @examples
+#' fig_volcano_grid(demo_contrasts(), lfc_thr = 1, padj_thr = 0.05, n_label = 3, ncol = 3)
 #' @export
 fig_volcano_grid <- function(contrasts,
                              lfc_thr = 1, padj_thr = 0.05,
@@ -186,6 +196,9 @@ fig_volcano_grid <- function(contrasts,
 #' @param show_rownames display gene labels (default: auto, when <= 60 genes)
 #' @param title,show_title heatmap title
 #' @return a pheatmap object (gtable)
+#' @examples
+#' con <- demo_contrasts()
+#' fig_lfc_heatmap(con, n_genes = 30, padj_thr = 0.05, lfc_thr = 1)
 #' @export
 fig_lfc_heatmap <- function(contrasts, genes = NULL,
                             gene_src = c("sig_union", "top_var"),

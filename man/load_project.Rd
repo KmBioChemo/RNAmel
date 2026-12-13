@@ -15,3 +15,17 @@ the project list
 \description{
 Load a project from disk
 }
+\examples{
+d <- demo_data("airway")
+store <- contrast_store_upsert(
+  list(), "condition: Dex vs Control", demo_de(),
+  list(design_var = "condition", treated = "Dex", reference = "Control",
+       covariates = "cell", shrink = TRUE, shrink_used = "apeglm",
+       min_count = 10, alpha = 0.05))
+project <- assemble_project("airway demo", "human", d$counts, d$metadata,
+                            contrasts = store)
+f <- tempfile(fileext = ".rnaflow.rds")
+save_project(project, f)
+loaded <- load_project(f)
+loaded$name
+}

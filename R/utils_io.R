@@ -62,6 +62,11 @@ collapse_counts_by_gene <- function(df, method = c("sum", "max")) {
 #'   merged, the number of collapsed gene IDs is attached as `attr(x,
 #'   "n_collapsed")`.
 #' @return a numeric matrix (genes x samples)
+#' @examples
+#' f <- system.file("extdata", "demo_airway_counts.csv", package = "RNAmel")
+#' counts <- read_counts(f)
+#' dim(counts)
+#' counts[1:3, 1:4]
 #' @export
 read_counts <- function(path, ext = NULL, validate = TRUE,
                         strict_integer = TRUE,
@@ -130,6 +135,11 @@ read_counts <- function(path, ext = NULL, validate = TRUE,
 #' @param counts_samples optional sample names from counts matrix for
 #'   cross-validation
 #' @return a data.frame (sample ID in column 1)
+#' @examples
+#' cf <- system.file("extdata", "demo_airway_counts.csv", package = "RNAmel")
+#' mf <- system.file("extdata", "demo_airway_metadata.csv", package = "RNAmel")
+#' counts <- read_counts(cf)
+#' read_metadata(mf, counts_samples = colnames(counts))
 #' @export
 read_metadata <- function(path, ext = NULL, validate = TRUE,
                           counts_samples = NULL) {
@@ -160,6 +170,10 @@ read_metadata <- function(path, ext = NULL, validate = TRUE,
 #' @param path path to the file
 #' @param ext optional file extension override
 #' @return a validated data.frame
+#' @examples
+#' f <- tempfile(fileext = ".csv")
+#' utils::write.csv(demo_de(), f, row.names = FALSE)
+#' head(read_de_results(f), 3)
 #' @export
 read_de_results <- function(path, ext = NULL) {
   if (!file.exists(path)) stop("File not found: ", path, call. = FALSE)

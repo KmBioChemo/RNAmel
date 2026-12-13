@@ -41,3 +41,6 @@ Faceted volcano plot, one panel per contrast, with shared thresholds and
 axes. Reuses the volcano data-prep so regulation classes match the
 single-contrast view.
 }
+\examples{
+fig_volcano_grid(demo_contrasts(), lfc_thr = 1, padj_thr = 0.05, n_label = 3, ncol = 3)
+}

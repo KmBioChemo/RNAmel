@@ -27,3 +27,6 @@ An alluvial diagram showing how genes flow between Up / NS / Down states
 across the saved contrasts — a compact view of shared vs contrast-specific
 regulation.
 }
+\examples{
+fig_contrast_alluvial(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1)
+}

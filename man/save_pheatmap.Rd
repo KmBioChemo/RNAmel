@@ -17,6 +17,17 @@ save_pheatmap(ph, file, fmt = c("pdf", "png", "tiff"), w = 8, h = 8, dpi = 300)
 
 \item{dpi}{resolution}
 }
+\value{
+The output file path, invisibly.
+}
 \description{
 Save a pheatmap to disk
+}
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+ph <- fig_heatmap(nc, demo_de(), d$metadata, n_genes = 20)
+out <- tempfile(fileext = ".png")
+save_pheatmap(ph, out, fmt = "png", w = 6, h = 5, dpi = 100)
+file.exists(out)
 }

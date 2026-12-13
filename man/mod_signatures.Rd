@@ -28,10 +28,29 @@ mod_signatures_server(
 \item{settings_store}{optional \code{reactiveVal}; the last run is recorded under
 \verb{$gsva} for reproducibility}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 A per-sample gene-set scoring tab: pick an MSigDB collection and a method
 (GSVA or ssGSEA), score every sample, and view the sets x samples signature
 matrix as an annotated heatmap. Thin Shiny wrapper over \code{\link[=run_gsva]{run_gsva()}} /
 \code{\link[=fig_gsva_heatmap]{fig_gsva_heatmap()}} (both guarded on the optional \pkg{GSVA} dependency).
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_signatures_ui("signatures"))
+  server <- function(input, output, session) {
+    d <- demo_data("airway")
+    nc <- shiny::reactive(normalize_counts(d$counts, d$metadata, method = "log2cpm"))
+    meta <- shiny::reactive(d$metadata)
+    de <- shiny::reactive(demo_de())
+    settings <- shiny::reactiveVal(list())
+    mod_signatures_server("signatures", nc, meta, shiny::reactive("human"), settings)
+  }
+  shiny::shinyApp(ui, server)
+}
 }
 \keyword{internal}

@@ -19,3 +19,9 @@ a data.frame (gene, kME) sorted by descending kME
 \description{
 Ranks the genes of a module by their module membership (signed kME).
 }
+\examples{
+w <- demo_wgcna()
+wg <- w$wg
+mod <- setdiff(unique(wg$modules), "grey")[1]
+hub_genes(wg, mod, n = 5)
+}

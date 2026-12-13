@@ -17,6 +17,11 @@ NULL
 #' @param label_n number of top hub genes to label
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 / ggraph object
+#' @examples
+#' w <- demo_wgcna()
+#' wg <- w$wg
+#' mod <- setdiff(unique(wg$modules), "grey")[1]
+#' fig_module_network(wg, mod, n = 25, min_cor = 0.5)
 #' @export
 fig_module_network <- function(wg, module, n = 30, min_cor = 0.4,
                                label_n = 12,

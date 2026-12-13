@@ -34,3 +34,9 @@ Supports CSV, TSV, TXT (optionally gzip-compressed, e.g. \code{counts.csv.gz}),
 XLSX, XLS. The first column is treated as the
 gene ID and set as rownames; remaining columns must be samples.
 }
+\examples{
+f <- system.file("extdata", "demo_airway_counts.csv", package = "RNAmel")
+counts <- read_counts(f)
+dim(counts)
+counts[1:3, 1:4]
+}

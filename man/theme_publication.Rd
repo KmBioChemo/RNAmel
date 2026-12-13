@@ -17,3 +17,8 @@ Sans-serif font (Arial / Helvetica), black axes, no grid, fixed margins.
 Designed to produce clean, journal-ready figures without further
 tweaking.
 }
+\examples{
+ggplot2::ggplot(ggplot2::aes(wt, mpg), data = datasets::mtcars) +
+  ggplot2::geom_point() +
+  theme_publication()
+}

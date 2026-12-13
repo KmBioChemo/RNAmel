@@ -13,6 +13,11 @@ mod_data_server(id)
 \arguments{
 \item{id}{namespace ID}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 Handles file upload (counts, metadata, pre-computed DE results) and
 exposes validated reactive objects to other modules.
@@ -20,4 +25,13 @@ exposes validated reactive objects to other modules.
 \details{
 Returns a list of reactives: \code{counts()}, \code{metadata()}, \code{de_results()},
 \code{organism()}.
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_data_ui("data"))
+  server <- function(input, output, session) {
+    mod_data_server("data")
+  }
+  shiny::shinyApp(ui, server)
+}
 }

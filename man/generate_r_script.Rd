@@ -25,3 +25,16 @@ a single character string containing the R script
 \description{
 Generate a reproducible R script for an analysis
 }
+\examples{
+d <- demo_data("airway")
+store <- contrast_store_upsert(
+  list(), "condition: Dex vs Control", demo_de(),
+  list(design_var = "condition", treated = "Dex", reference = "Control",
+       covariates = "cell", shrink = TRUE, shrink_used = "apeglm",
+       min_count = 10, alpha = 0.05))
+project <- assemble_project("airway demo", "human", d$counts, d$metadata,
+                            contrasts = store)
+script <- generate_r_script(project, counts_path = "counts.csv",
+                            metadata_path = "metadata.csv")
+cat(head(strsplit(script, "\n")[[1]], 12), sep = "\n")
+}

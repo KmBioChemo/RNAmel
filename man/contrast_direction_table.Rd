@@ -21,3 +21,6 @@ Classifies each gene as Up / Down / NS in every contrast, keeping only genes
 significant in at least one contrast. Shared by the alluvial figure and
 reusable on its own.
 }
+\examples{
+contrast_direction_table(demo_contrasts(), padj_thr = 0.05, lfc_thr = 1)
+}

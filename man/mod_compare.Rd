@@ -16,8 +16,25 @@ mod_compare_server(id, store_reactive)
 \item{store_reactive}{a reactive returning the contrast store (named list,
 as built by \code{\link[=contrast_store_upsert]{contrast_store_upsert()}})}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 Shiny module that consumes the contrast store and exposes the four
 cross-contrast views: Venn, UpSet, side-by-side volcano grid, and the
 log2FoldChange signature heatmap. Wraps the pure \link{fig_compare} functions.
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_compare_ui("compare"))
+  server <- function(input, output, session) {
+    store <- shiny::reactive(
+      contrast_store_upsert(list(), "Dex vs Control", demo_de(), list())
+    )
+    mod_compare_server("compare", store)
+  }
+  shiny::shinyApp(ui, server)
+}
 }

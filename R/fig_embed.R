@@ -52,6 +52,11 @@ NULL
 #' @param seed RNG seed for reproducibility
 #' @return list with `scores` (data.frame: UMAP1, UMAP2, sample), `n_used`,
 #'   and the effective `n_neighbors`
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' um <- compute_umap(nc, n_top = 500, n_neighbors = 4)
+#' um$scores
 #' @export
 compute_umap <- function(counts_mat, n_top = 500, n_neighbors = 15,
                          min_dist = 0.1, seed = 42) {
@@ -71,14 +76,12 @@ compute_umap <- function(counts_mat, n_top = 500, n_neighbors = 15,
   x  <- t(mat[top, , drop = FALSE])            # samples x genes
   nn <- max(2L, min(as.integer(n_neighbors), ncol(counts_mat) - 1L))
 
-  # Deterministic embedding: seed, then restore the caller's RNG state.
-  if (exists(".Random.seed", envir = .GlobalEnv)) {
-    old_seed <- get(".Random.seed", envir = .GlobalEnv)
-    on.exit(assign(".Random.seed", old_seed, envir = .GlobalEnv), add = TRUE)
-  }
-  set.seed(seed)
-  emb <- uwot::umap(x, n_neighbors = nn, min_dist = min_dist,
-                    n_components = 2, verbose = FALSE)
+  # Deterministic embedding: seed the RNG for this call only (the caller's
+  # RNG state is restored on exit).
+  emb <- withr::with_seed(
+    seed,
+    uwot::umap(x, n_neighbors = nn, min_dist = min_dist,
+               n_components = 2, verbose = FALSE))
 
   sc <- data.frame(UMAP1 = emb[, 1], UMAP2 = emb[, 2],
                    sample = rownames(x), stringsAsFactors = FALSE)
@@ -93,6 +96,10 @@ compute_umap <- function(counts_mat, n_top = 500, n_neighbors = 15,
 #' @param title plot title
 #' @param show_labels show sample names on the plot (hover always available)
 #' @return a plotly object
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' fig_umap(nc, d$metadata, n_top = 500, n_neighbors = 4, color_by = "condition")
 #' @export
 fig_umap <- function(counts_mat, metadata = NULL, n_top = 500,
                      n_neighbors = 15, min_dist = 0.1, color_by = NULL,
@@ -152,6 +159,10 @@ fig_umap <- function(counts_mat, metadata = NULL, n_top = 500,
 #'
 #' @inheritParams fig_pca
 #' @return a plotly scatter3d object
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' fig_pca_3d(nc, d$metadata, n_top = 500, color_by = "condition")
 #' @export
 fig_pca_3d <- function(counts_mat, metadata = NULL, n_top = 500,
                        color_by = NULL, title = NULL, show_labels = TRUE) {

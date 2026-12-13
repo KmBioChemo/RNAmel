@@ -19,3 +19,7 @@ NAs and duplicate genes removed
 \description{
 Build a ranked gene vector from DE results
 }
+\examples{
+ranks <- rank_genes(demo_de(), by = "stat")
+head(ranks)
+}

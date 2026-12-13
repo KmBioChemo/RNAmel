@@ -17,6 +17,8 @@ NULL
 #' @param bins number of histogram bins
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object
+#' @examples
+#' fig_pval_hist(demo_de())
 #' @export
 fig_pval_hist <- function(res, bins = 40,
                           mode = c("exploration", "publication")) {
@@ -45,6 +47,8 @@ fig_pval_hist <- function(res, bins = 40,
 #' @param col_up,col_down,col_ns colors
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object
+#' @examples
+#' fig_ma(demo_de(), padj_thr = 0.05)
 #' @export
 fig_ma <- function(res, padj_thr = 0.05,
                    col_up = "#C0392B", col_down = "#2980B9", col_ns = "#BDC3C7",
@@ -94,6 +98,10 @@ fig_ma <- function(res, padj_thr = 0.05,
 #'   would otherwise be illegible
 #' @param title heatmap title; `NULL` uses a default, `NA` suppresses it
 #' @return a pheatmap object
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' fig_sample_cor(nc, d$metadata)
 #' @export
 fig_sample_cor <- function(counts_norm, metadata = NULL,
                            method = c("pearson", "spearman"),
@@ -129,6 +137,9 @@ fig_sample_cor <- function(counts_norm, metadata = NULL,
 #' @param metadata optional metadata (column 1 = sample, column 2 = group)
 #' @param mode "exploration" or "publication"
 #' @return a ggplot2 object
+#' @examples
+#' d <- demo_data("airway")
+#' fig_lib_sizes(d$counts, d$metadata)
 #' @export
 fig_lib_sizes <- function(counts, metadata = NULL,
                           mode = c("exploration", "publication")) {

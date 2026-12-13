@@ -32,3 +32,9 @@ Selects the top-variance genes and runs \code{\link[uwot:umap]{uwot::umap()}} on
 (samples as points, genes as features). Deterministic for a given \code{seed};
 the global RNG state is saved and restored.
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+um <- compute_umap(nc, n_top = 500, n_neighbors = 4)
+um$scores
+}

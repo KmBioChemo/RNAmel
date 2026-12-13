@@ -139,6 +139,12 @@ summarize_enrich_for_ai <- function(enrich, n_terms = 15) {
 #'   `design_var` (used to state the direction of the comparison)
 #' @param top_n,n_terms context-size limits passed to the summarizers
 #' @return a single character string (the user prompt)
+#' @examples
+#' prompt <- build_interpret_prompt(
+#'   demo_de(), enrich = NULL, organism = "human",
+#'   contrast_params = list(treated = "Dex", reference = "Control",
+#'                          design_var = "condition"))
+#' cat(substr(prompt, 1, 400))
 #' @export
 build_interpret_prompt <- function(de, enrich = NULL, organism = "human",
                                    contrast_params = NULL, top_n = 30,
@@ -211,6 +217,11 @@ estimate_cost <- function(input_tokens, output_tokens, model) {
 #' @param timeout request timeout in seconds
 #' @return a list with `text`, `model`, `input_tokens`, `output_tokens`,
 #'   `cost_usd`
+#' @examples
+#' \dontrun{
+#' # Needs an Anthropic API key (ANTHROPIC_API_KEY); sends the prompt to the API.
+#' call_claude("Say hello in one word.")
+#' }
 #' @export
 call_claude <- function(prompt, api_key = Sys.getenv("ANTHROPIC_API_KEY"),
                         model = "claude-opus-4-8", system = RNAFLOW_AI_SYSTEM,
@@ -291,6 +302,14 @@ call_claude <- function(prompt, api_key = Sys.getenv("ANTHROPIC_API_KEY"),
 #' @param max_tokens output token cap
 #' @param timeout request timeout in seconds
 #' @return the [call_claude()] result list, with the `prompt` attached
+#' @examples
+#' \dontrun{
+#' # Needs an Anthropic API key (ANTHROPIC_API_KEY); sends a summary of the
+#' # results to the API, so run it only on data you are allowed to share.
+#' interpret_results(demo_de(), enrich = NULL, organism = "human",
+#'                   contrast_params = list(treated = "Dex", reference = "Control",
+#'                                          design_var = "condition"))
+#' }
 #' @export
 interpret_results <- function(de, enrich = NULL, organism = "human",
                               contrast_params = NULL,

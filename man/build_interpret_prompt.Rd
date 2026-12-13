@@ -31,3 +31,10 @@ a single character string (the user prompt)
 \description{
 Build the interpretation prompt from a contrast (+ optional enrichment)
 }
+\examples{
+prompt <- build_interpret_prompt(
+  demo_de(), enrich = NULL, organism = "human",
+  contrast_params = list(treated = "Dex", reference = "Control",
+                         design_var = "condition"))
+cat(substr(prompt, 1, 400))
+}

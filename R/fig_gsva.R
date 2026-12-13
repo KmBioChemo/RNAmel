@@ -22,6 +22,13 @@ NULL
 #' @param show_annotation_names show the annotation track name (e.g. the group
 #'   column) beside the track; when FALSE it appears only in the legend
 #' @return a pheatmap object
+#' @examples
+#' d <- demo_data("airway")
+#' nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+#' sets <- list(set_a = rownames(nc)[1:60], set_b = rownames(nc)[100:170],
+#'              set_c = rownames(nc)[300:380])
+#' scores <- run_gsva(nc, sets, method = "ssgsea", min_size = 10)
+#' fig_gsva_heatmap(scores, d$metadata, group_by = "condition", n_top = 3)
 #' @export
 fig_gsva_heatmap <- function(scores, metadata = NULL, group_by = NULL,
                              n_top = 40, scale_rows = TRUE, title = NULL,

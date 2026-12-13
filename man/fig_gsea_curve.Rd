@@ -33,3 +33,8 @@ a ggplot2 object
 Wraps \code{\link[fgsea:plotEnrichment]{fgsea::plotEnrichment()}} for a single pathway, restyled to match
 RNAmel's theme.
 }
+\examples{
+de <- demo_de()
+ranks <- rank_genes(de, by = "stat")
+fig_gsea_curve(de, names(ranks)[1:60], rank_by = "stat", title = "Example set")
+}

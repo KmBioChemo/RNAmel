@@ -15,9 +15,23 @@ mod_linked_server(id, de_reactive)
 
 \item{de_reactive}{reactive returning the active contrast DE data.frame}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 Shiny module rendering a \pkg{crosstalk}-linked volcano and DE table for the
 active contrast: brushing points in the \pkg{plotly} volcano highlights the
 matching rows in the table, and the current selection is echoed as a
 gene list you can copy or download. Wraps the pure \link{fig_linked} layer.
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_linked_ui("linked"))
+  server <- function(input, output, session) {
+    mod_linked_server("linked", shiny::reactive(demo_de()))
+  }
+  shiny::shinyApp(ui, server)
+}
 }

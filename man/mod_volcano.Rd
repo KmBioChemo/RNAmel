@@ -15,7 +15,21 @@ mod_volcano_server(id, de_reactive)
 
 \item{de_reactive}{a reactive returning a DE results data.frame}
 }
+\value{
+\verb{mod_*_ui()} returns the module's UI (a \code{shiny.tag.list}). \verb{mod_*_server()} is called
+inside a Shiny server function: it registers the module's outputs and, for some
+modules, returns reactive values for other modules to use.
+}
 \description{
 Shiny module wrapping \code{\link[=fig_volcano]{fig_volcano()}} and \code{\link[=fig_volcano_interactive]{fig_volcano_interactive()}},
 with all the controls from the original app.
+}
+\examples{
+if (interactive()) {
+  ui <- bslib::page_fluid(mod_volcano_ui("volcano"))
+  server <- function(input, output, session) {
+    mod_volcano_server("volcano", shiny::reactive(demo_de()))
+  }
+  shiny::shinyApp(ui, server)
+}
 }

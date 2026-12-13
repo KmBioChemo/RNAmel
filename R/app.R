@@ -24,6 +24,11 @@ run_app <- function(port = NULL, launch_browser = TRUE) {
 
 #' Alias for [run_app()]
 #' @inheritParams run_app
+#' @return Called for its side effect (starts the app); returns the value of [run_app()].
+#' @examples
+#' if (interactive()) {
+#'   launch_app()
+#' }
 #' @export
 launch_app <- function(port = NULL, launch_browser = TRUE) {
   run_app(port = port, launch_browser = launch_browser)

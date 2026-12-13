@@ -20,3 +20,6 @@ a ggplot2 object
 A well-behaved DE analysis gives a roughly uniform histogram with a peak
 near zero. A U-shape or a peak near one suggests model mis-specification.
 }
+\examples{
+fig_pval_hist(demo_de())
+}

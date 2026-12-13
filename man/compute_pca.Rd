@@ -19,3 +19,9 @@ list with \code{scores} (data.frame: PC1, PC2, PC3, sample),
 Selects the top-variance genes, runs prcomp, and returns scores + percent
 variance explained.
 }
+\examples{
+d <- demo_data("airway")
+nc <- normalize_counts(d$counts, d$metadata, method = "log2cpm")
+pc <- compute_pca(nc, n_top = 500)
+names(pc)
+}

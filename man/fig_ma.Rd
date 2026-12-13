@@ -28,3 +28,6 @@ a ggplot2 object
 \description{
 Log2 fold change vs. mean expression, highlighting significant genes.
 }
+\examples{
+fig_ma(demo_de(), padj_thr = 0.05)
+}
