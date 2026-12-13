@@ -37,11 +37,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Karim Matmat \email{karim.matmat@unibas.ch} (\href{https://orcid.org/0009-0009-8226-4846}{ORCID})
+\strong{Maintainer}: Karim Matmat \email{karimatmat@gmail.com} (\href{https://orcid.org/0009-0009-8226-4846}{ORCID})
 
 Authors:
 \itemize{
-  \item Karim Matmat \email{karim.matmat@unibas.ch} (\href{https://orcid.org/0009-0009-8226-4846}{ORCID})
+  \item Karim Matmat \email{karimatmat@gmail.com} (\href{https://orcid.org/0009-0009-8226-4846}{ORCID})
   \item Tamara Pfanner (Equal contribution)
   \item Rafael P. Silveira (Equal contribution)
   \item Matthias P. Wymann

@@ -4,7 +4,7 @@
 
 If you discover a security issue in RNAmel, please report it **privately**
 rather than opening a public issue. Email the maintainer at
-**karim.matmat@unibas.ch** with a description and, where possible, steps to
+**karimatmat@gmail.com** with a description and, where possible, steps to
 reproduce. You can expect an acknowledgement within a few working days.
 
 ## Things to be aware of

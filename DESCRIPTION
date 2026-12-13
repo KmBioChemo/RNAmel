@@ -3,7 +3,7 @@ Title: RNA Modular Expression Laboratory (RNAmel): An Integrated R/Shiny Platfor
 Version: 0.99.0
 Authors@R: c(
     person("Karim", "Matmat", role = c("aut", "cre"),
-           email = "karim.matmat@unibas.ch",
+           email = "karimatmat@gmail.com",
            comment = c(ORCID = "0009-0009-8226-4846")),
     person("Tamara", "Pfanner", role = "aut",
            comment = "Equal contribution"),
