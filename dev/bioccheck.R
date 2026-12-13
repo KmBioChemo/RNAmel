@@ -16,7 +16,7 @@ system2("git", c("config", "--global", "--add", "safe.directory", normalizePath(
 message("== installing dependencies (Depends + Imports + vignette tools) ==")
 if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
 remotes::install_deps(".", dependencies = c("Depends", "Imports"), upgrade = "never")
-BiocManager::install(c("BiocCheck", "knitr", "rmarkdown", "testthat"),
+BiocManager::install(c("BiocCheck", "BiocStyle", "knitr", "rmarkdown", "testthat"),
                      ask = FALSE, update = FALSE)
 
 message("== building the source tarball ==")
