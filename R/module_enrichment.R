@@ -45,19 +45,19 @@ enrich_modules <- function(wg, organism, db = c("GO", "KEGG", "Reactome"),
     unique(s[!is.na(s)])
   })
 
-  parts <- list()
-  for (m in names(gl)) {
+  parts <- lapply(stats::setNames(nm = names(gl)), function(m) {
     er <- tryCatch(
       run_ora(gl[[m]], organism, db = db,
               ont = if (db == "GO") ont else "BP", universe = universe,
               padj_cutoff = padj_cutoff, min_size = min_size,
               max_size = max_size),
       error = function(e) NULL)
-    if (is.null(er) || nrow(er) == 0) next
+    if (is.null(er) || nrow(er) == 0) return(NULL)
     er <- utils::head(er[order(er$padj), , drop = FALSE], max(1L, as.integer(n_per)))
     er$module <- m
-    parts[[m]] <- er
-  }
+    er
+  })
+  parts <- Filter(Negate(is.null), parts)
   if (length(parts) == 0) {
     stop("No enriched terms found in any module. Try a looser cutoff or a ",
          "different database.", call. = FALSE)

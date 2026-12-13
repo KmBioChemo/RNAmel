@@ -18,7 +18,7 @@ test_that("fig_soft_threshold returns a ggplot", {
   skip_if_not_installed("WGCNA")
   sft <- suppressWarnings(wgcna_pick_power(wgcna_datexpr(sim_norm(), 150),
                                            powers = 1:12))
-  expect_s3_class(fig_soft_threshold(sft), "ggplot")
+  expect_ggplot(fig_soft_threshold(sft))
 })
 
 test_that("fig_module_trait returns a ggplot", {
@@ -28,24 +28,24 @@ test_that("fig_module_trait returns a ggplot", {
                      grp = rep(c("A", "B"), length.out = nrow(wg$MEs)))
   tr <- build_traits(meta, rownames(wg$MEs))
   mt <- module_trait_cor(wg$MEs, tr)
-  expect_s3_class(fig_module_trait(mt), "ggplot")
-  expect_s3_class(fig_module_trait(mt, mode = "publication"), "ggplot")
+  expect_ggplot(fig_module_trait(mt))
+  expect_ggplot(fig_module_trait(mt, mode = "publication"))
 })
 
 test_that("fig_module_sizes returns a ggplot", {
   skip_if_not_installed("WGCNA")
   wg <- build_wg()
-  expect_s3_class(fig_module_sizes(wg), "ggplot")
-  expect_s3_class(fig_module_sizes(wg, include_grey = TRUE), "ggplot")
+  expect_ggplot(fig_module_sizes(wg))
+  expect_ggplot(fig_module_sizes(wg, include_grey = TRUE))
 })
 
 test_that("fig_eigengene returns a ggplot with and without groups", {
   skip_if_not_installed("WGCNA")
   wg <- build_wg()
   mod <- setdiff(unique(wg$modules), "grey")[1]
-  expect_s3_class(fig_eigengene(wg, mod), "ggplot")
+  expect_ggplot(fig_eigengene(wg, mod))
   groups <- stats::setNames(rep(c("A", "B"), length.out = nrow(wg$MEs)),
                             rownames(wg$MEs))
-  expect_s3_class(fig_eigengene(wg, mod, groups = groups), "ggplot")
+  expect_ggplot(fig_eigengene(wg, mod, groups = groups))
   expect_error(fig_eigengene(wg, "notacolor"), "no eigengene")
 })

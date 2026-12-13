@@ -198,10 +198,9 @@ build_traits <- function(metadata, samples) {
   samp_col <- colnames(metadata)[1]
   md <- metadata[match(samples, metadata[[samp_col]]), , drop = FALSE]
   ann <- colnames(metadata)[-1]
-  cols <- list()
-  for (a in ann) {
+  trait_blocks <- lapply(ann, function(a) {
     f <- factor(as.character(md[[a]]))
-    if (nlevels(f) < 2) next
+    if (nlevels(f) < 2) return(NULL)
     # Build indicator columns manually rather than via model.matrix(): its
     # default na.action drops NA rows, which desynchronises column lengths
     # across annotations with different missing-value patterns. Here NA traits
@@ -210,13 +209,13 @@ build_traits <- function(metadata, samples) {
     lv <- levels(f)
     mm <- vapply(lv, function(l) as.integer(f == l), integer(length(f)))
     colnames(mm) <- paste0(a, ": ", lv)
-    for (j in seq_len(ncol(mm))) cols[[colnames(mm)[j]]] <- mm[, j]
-  }
-  if (length(cols) == 0) {
+    mm
+  })
+  out <- do.call(cbind, trait_blocks)
+  if (is.null(out)) {
     stop("No annotation column had >= 2 levels to build traits from.",
          call. = FALSE)
   }
-  out <- do.call(cbind, cols)
   rownames(out) <- samples
   out
 }

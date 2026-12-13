@@ -47,14 +47,14 @@ test_that("clean_term strips HALLMARK_ and underscores", {
 })
 
 test_that("fig_enrich_dot returns a ggplot for GSEA and ORA", {
-  expect_s3_class(fig_enrich_dot(fake_gsea()), "ggplot")
-  expect_s3_class(fig_enrich_dot(fake_ora()), "ggplot")
-  expect_s3_class(fig_enrich_dot(fake_gsea(), mode = "publication"), "ggplot")
+  expect_ggplot(fig_enrich_dot(fake_gsea()))
+  expect_ggplot(fig_enrich_dot(fake_ora()))
+  expect_ggplot(fig_enrich_dot(fake_gsea(), mode = "publication"))
 })
 
 test_that("fig_enrich_bar returns a ggplot for GSEA and ORA", {
-  expect_s3_class(fig_enrich_bar(fake_gsea()), "ggplot")
-  expect_s3_class(fig_enrich_bar(fake_ora()), "ggplot")
+  expect_ggplot(fig_enrich_bar(fake_gsea()))
+  expect_ggplot(fig_enrich_bar(fake_ora()))
 })
 
 test_that("fig_gsea_curve builds from DE results and a gene set", {
@@ -66,5 +66,5 @@ test_that("fig_gsea_curve builds from DE results and a gene set", {
                     pvalue = runif(n), stat = rnorm(n))
   res <- res[order(res$stat, decreasing = TRUE), ]
   pg <- head(res$gene, 50)
-  expect_s3_class(fig_gsea_curve(res, pg, title = "HALLMARK_TEST"), "ggplot")
+  expect_ggplot(fig_gsea_curve(res, pg, title = "HALLMARK_TEST"))
 })

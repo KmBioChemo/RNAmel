@@ -89,6 +89,11 @@ fig_volcano <- function(res,
   top_genes <- head(top$gene, max(0L, as.integer(n_label)))
   df$lbl <- ifelse(df$gene %in% top_genes, df$gene, NA_character_)
 
+  # Genes without an adjusted p-value (removed by independent filtering) are
+  # counted in the subtitle but cannot be placed on the plot, so they are not
+  # drawn; this avoids a "Removed n rows" warning from ggplot2.
+  df <- df[!is.na(df$lfc) & !is.na(df$nlog), , drop = FALSE]
+
   leg <- switch(
     leg_pos,
     "Top-left"     = ggplot2::theme(legend.position = c(0.01, 0.97),

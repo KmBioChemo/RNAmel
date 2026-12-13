@@ -39,8 +39,8 @@ test_that("palette helpers return valid colors and scales", {
 test_that("fig_enrich_map builds for GSEA and ORA", {
   skip_if_not_installed("ggraph")
   skip_if_not_installed("tidygraph")
-  expect_s3_class(fig_enrich_map(fake_gsea(), n = 5), "ggplot")
-  expect_s3_class(fig_enrich_map(fake_ora(), n = 4), "ggplot")
+  expect_ggplot(fig_enrich_map(fake_gsea(), n = 5))
+  expect_ggplot(fig_enrich_map(fake_ora(), n = 4))
   expect_error(fig_enrich_map(fake_gsea()[0, ]), "No enrichment results")
 })
 
@@ -53,7 +53,7 @@ test_that("fig_gsea_ridge builds from ranks, gene sets and GSEA table", {
                     pvalue = runif(n), stat = rnorm(n))
   gsea <- fake_gsea()
   gene_sets <- stats::setNames(gsea$leadingEdge, gsea$pathway)
-  expect_s3_class(fig_gsea_ridge(res, gene_sets, gsea, n = 4), "ggplot")
+  expect_ggplot(fig_gsea_ridge(res, gene_sets, gsea, n = 4))
 })
 
 test_that("fig_volcano glow adds a layer and still returns a ggplot", {
@@ -63,7 +63,7 @@ test_that("fig_volcano glow adds a layer and still returns a ggplot", {
                     padj = pmin(runif(200) * 0.4, 1))
   p_plain <- fig_volcano(res)
   p_glow  <- fig_volcano(res, glow = TRUE)
-  expect_s3_class(p_glow, "ggplot")
+  expect_ggplot(p_glow)
   expect_gt(length(p_glow$layers), length(p_plain$layers))
 })
 
@@ -80,5 +80,5 @@ test_that("fig_module_network builds from a WGCNA result", {
   wg <- suppressWarnings(run_wgcna(wgcna_datexpr(m, 150), power = 6,
                                    min_module_size = 20))
   mod <- setdiff(unique(wg$modules), "grey")[1]
-  expect_s3_class(fig_module_network(wg, mod, n = 25), "ggplot")
+  expect_ggplot(fig_module_network(wg, mod, n = 25))
 })

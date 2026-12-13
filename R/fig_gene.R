@@ -107,10 +107,10 @@ contrast_direction_table <- function(contrasts, padj_thr = 0.05, lfc_thr = 1) {
   dirs <- lapply(contrasts, dir_of)
   genes <- Reduce(union, lapply(dirs, names))
   tab <- data.frame(gene = genes, stringsAsFactors = FALSE)
-  for (nm in names(contrasts)) {
+  tab[names(contrasts)] <- lapply(names(contrasts), function(nm) {
     v <- dirs[[nm]][genes]; v[is.na(v)] <- "NS"
-    tab[[nm]] <- factor(unname(v), levels = c("Up", "NS", "Down"))
-  }
+    factor(unname(v), levels = c("Up", "NS", "Down"))
+  })
   keep <- apply(tab[, -1, drop = FALSE], 1, function(r) any(r != "NS"))
   tab[keep, , drop = FALSE]
 }

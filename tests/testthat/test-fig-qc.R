@@ -15,13 +15,13 @@ qc_norm <- function(g = 200, s = 8) {
 }
 
 test_that("fig_pval_hist returns a ggplot and needs a pvalue column", {
-  expect_s3_class(fig_pval_hist(qc_res()), "ggplot")
+  expect_ggplot(fig_pval_hist(qc_res()))
   expect_error(fig_pval_hist(qc_res()[, c("gene", "padj")]), "pvalue")
 })
 
 test_that("fig_ma returns a ggplot", {
-  expect_s3_class(fig_ma(qc_res()), "ggplot")
-  expect_s3_class(fig_ma(qc_res(), padj_thr = 0.1, mode = "publication"), "ggplot")
+  expect_ggplot(fig_ma(qc_res()))
+  expect_ggplot(fig_ma(qc_res(), padj_thr = 0.1, mode = "publication"))
 })
 
 test_that("fig_sample_cor returns a pheatmap", {
@@ -37,6 +37,6 @@ test_that("fig_lib_sizes returns a ggplot with and without metadata", {
   counts <- matrix(rpois(200 * 6, 100), nrow = 200,
                    dimnames = list(NULL, paste0("s", 1:6)))
   meta <- data.frame(sample = paste0("s", 1:6), group = rep(c("A", "B"), 3))
-  expect_s3_class(fig_lib_sizes(counts, meta), "ggplot")
-  expect_s3_class(fig_lib_sizes(counts), "ggplot")
+  expect_ggplot(fig_lib_sizes(counts, meta))
+  expect_ggplot(fig_lib_sizes(counts))
 })

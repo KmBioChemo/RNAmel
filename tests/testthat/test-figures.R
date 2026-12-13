@@ -15,13 +15,13 @@ make_fake_de <- function(n = 200, seed = 1) {
 test_that("fig_volcano returns a ggplot", {
   res <- make_fake_de()
   p <- fig_volcano(res, lfc_thr = 1, padj_thr = 0.05, n_label = 5)
-  expect_s3_class(p, "ggplot")
+  expect_ggplot(p)
 })
 
 test_that("fig_volcano works in publication mode", {
   res <- make_fake_de()
   p <- fig_volcano(res, mode = "publication")
-  expect_s3_class(p, "ggplot")
+  expect_ggplot(p)
 })
 
 test_that("fig_volcano_interactive returns a plotly object", {

@@ -1,6 +1,10 @@
 ---
 title: "Getting started with RNAmel"
-output: rmarkdown::html_vignette
+author:
+- name: Karim Matmat
+package: RNAmel
+output:
+  BiocStyle::html_document
 vignette: >
   %\VignetteIndexEntry{Getting started with RNAmel}
   %\VignetteEngine{knitr::rmarkdown}
@@ -13,16 +17,57 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
 have_deseq2 <- requireNamespace("DESeq2", quietly = TRUE)
 ```
 
-RNAmel is a downstream bulk RNA-seq analysis platform, usable either as an
-interactive Shiny app (`run_app()`) or as a set of pure, scriptable functions.
-This vignette is a **reproducible reference analysis**: the core steps below run
-on a bundled, published dataset so you can reproduce a real result end to end.
+# Installation
 
-```{r setup}
+RNAmel is a Bioconductor package. Install it with `r BiocStyle::CRANpkg("BiocManager")`:
+
+```{r install, eval = FALSE}
+if (!requireNamespace("BiocManager", quietly = TRUE)) {
+    install.packages("BiocManager")
+}
+BiocManager::install("RNAmel")
+```
+
+The packages for the optional analyses (enrichment, WGCNA, GSVA, regulator
+activity) are listed under `Suggests` and are installed with
+`BiocManager::install("RNAmel", dependencies = TRUE)`.
+
+# Introduction
+
+RNAmel is a downstream bulk RNA-seq analysis platform, usable either as an
+interactive Shiny app (`run_app()`) or as a set of scriptable functions. It
+starts from a raw count matrix and a sample table, runs differential expression
+with `r Biocpkg("DESeq2")`, and chains the usual downstream steps (figures,
+multi-contrast comparison, enrichment, co-expression modules, regulator
+activity, signatures) in one project that can be saved, exported as an R script
+and written to a self-contained HTML report.
+
+This vignette is a **reproducible reference analysis**: the core steps run on a
+bundled, published dataset so that you can reproduce a real result from start
+to finish.
+
+```{r setup, message = FALSE}
 library(RNAmel)
 ```
 
-## The data
+## How RNAmel relates to existing Bioconductor packages
+
+Several Bioconductor packages already offer interactive exploration of RNA-seq
+results. RNAmel does not replace them; it covers a different part of the
+workflow. The descriptions below are those given by the packages themselves.
+
+| Package | Stated purpose | What RNAmel adds |
+|:--------|:---------------|:-----------------|
+| `r Biocpkg("pcaExplorer")` | Interactive visualization of RNA-seq data based on principal components analysis | PCA is one tab of RNAmel, alongside differential expression and the downstream analyses |
+| `r Biocpkg("ideal")` | Interactive differential expression analysis of RNA-seq data, with a reproducible report | A named store of several contrasts that can be compared (Venn, UpSet, direction alluvial), plus enrichment, WGCNA and regulator-activity tabs |
+| `r Biocpkg("GeneTonic")` | Combines transcriptome data and results to generate hypotheses, with a Shiny app and an HTML report | RNAmel runs the enrichment itself (GSEA and over-representation analysis) from the differential expression table |
+| `r Biocpkg("iSEE")` | General-purpose interactive exploration of `SummarizedExperiment` objects | RNAmel is specific to bulk RNA-seq differential expression and its downstream analyses |
+| `r Biocpkg("DEGreport")` | Ready-to-share figures of differential expression analyses | RNAmel adds the interactive app and the project, script and report export |
+
+The results of RNAmel are plain tables (`data.frame`) and `ggplot2` figures, so
+they can be passed on to any of the tools above.
+
+# The data
 
 The package bundles two real, published human datasets. Here we use
 **airway** (Himes *et al.* 2014): airway smooth-muscle cells treated with
@@ -40,9 +85,14 @@ head(meta)
 
 `read_counts()` and `read_metadata()` run strict validation and fail fast with
 an explicit message on malformed input (negative values, duplicate gene IDs,
-missing rownames, sample mismatch, …).
+missing rownames, sample mismatch, ...).
 
-## Differential expression
+If your data are stored in a `r Biocpkg("SummarizedExperiment")` object `se`,
+the two inputs are `SummarizedExperiment::assay(se, "counts")` and
+`as.data.frame(SummarizedExperiment::colData(se))`, with the sample names added
+as the first column of the table.
+
+# Differential expression
 
 We model expression as a function of `condition`, adjusting for the paired
 `cell` line, and contrast dexamethasone (`Dex`) against `Control`.
@@ -55,37 +105,64 @@ res <- run_deseq2(
   shrink   = TRUE            # apeglm LFC shrinkage, Wald stat preserved
 )
 head(res[order(res$padj), ])
-sum(res$padj < 0.05 & abs(res$log2FoldChange) > 1, na.rm = TRUE)  # sig genes
+sig <- res$padj < 0.05 & abs(res$log2FoldChange) > 1
+table(direction = ifelse(sig, ifelse(res$log2FoldChange > 0, "up", "down"),
+                         "not significant"))
 ```
 
-## Visualize
+`run_deseq2()` returns the statistics of `DESeq2::results()` unchanged: the
+test statistic, p-value and adjusted p-value always come from the unshrunken
+Wald test, and only the effect size (`log2FoldChange`, `lfcSE`) is shrunken, for
+ranking and plotting. The test suite compares the output with a hand-written
+`r Biocpkg("DESeq2")` analysis of the same data.
+
+A sanity check is to look at glucocorticoid-responsive genes that are known
+from the literature to be induced by dexamethasone:
+
+```{r known-targets, eval = have_deseq2}
+known <- c("DUSP1", "PER1", "KLF15", "CRISPLD2", "ZBTB16", "FKBP5", "TSC22D3")
+res[res$gene %in% known, c("gene", "log2FoldChange", "padj")]
+```
+
+All seven are up-regulated by dexamethasone with a very small adjusted p-value,
+as expected for a glucocorticoid treatment. In total, about 770 genes pass the
+thresholds used here (adjusted p-value below 0.05 and an absolute log2 fold
+change above 1), split almost evenly between up- and down-regulated genes.
+
+# Visualize
 
 ```{r volcano, eval = have_deseq2}
 fig_volcano(res, lfc_thr = 1, padj_thr = 0.05, n_label = 15,
             mode = "exploration")
 ```
 
+The volcano plot puts the effect size on the x axis and the significance on the
+y axis. The labelled genes at the top are the most significant ones, and
+`DUSP1`, a classical glucocorticoid target, is among them.
+
 Every figure function takes a `mode = c("exploration", "publication")` argument;
 publication mode uses 8-pt Helvetica, strict axes, and no grid, ready for a
-figure panel. Interactive versions (`fig_volcano_interactive()`,
-`fig_pca()`, `fig_umap()`, …) return plotly widgets for exploration.
+figure panel. Interactive versions (`fig_volcano_interactive()`, `fig_umap()`,
+...) return plotly widgets for exploration.
 
-For a heatmap and a PCA / UMAP sample overview you also need a normalized
-matrix:
+A heatmap and a PCA of the samples need a normalized matrix:
 
-```{r norm, eval = FALSE}
+```{r norm, eval = have_deseq2}
 vst <- normalize_counts(counts, meta, method = "vst")
 fig_heatmap(vst, res = res, metadata = meta, n_genes = 40)
 fig_pca(vst, meta, n_top = 500, color_by = "condition")
-fig_umap(vst, meta, color_by = "condition")            # non-linear embedding
 ```
 
-## Downstream analyses
+In the PCA, the samples separate by cell line and by treatment, which is the
+structure encoded in the design `~ cell + condition`; including `cell` in the
+model is what allows the treatment effect to be estimated within each cell line.
 
-The heavier steps depend on optional (Bioconductor) packages and network
-resources, so they are shown here rather than executed. All work from the same
-`res` / `vst` objects and take an `organism` of `"human"`, `"mouse"`, or
-`"rat"`.
+# Downstream analyses
+
+The heavier steps depend on optional Bioconductor packages and on gene-set
+resources that may need to be downloaded, so the code below is shown rather than
+run when the vignette is built. All of them work from the same `res` and `vst`
+objects and take an `organism` of `"human"`, `"mouse"`, or `"rat"`.
 
 ```{r downstream, eval = FALSE}
 # Functional enrichment: GSEA (whole ranked list) and ORA (significant genes)
@@ -93,8 +170,8 @@ gene_sets <- get_gene_sets("human", collection = "H")     # MSigDB Hallmark
 gsea <- run_gsea(res, gene_sets, rank_by = "stat")
 fig_enrich_dot(gsea)
 
-sig <- contrast_sig_genes(res, padj_thr = 0.05, lfc_thr = 1)
-ora <- run_ora(sig, "human", db = "GO", ont = "BP", universe = res$gene)
+sig_genes <- contrast_sig_genes(res, padj_thr = 0.05, lfc_thr = 1)
+ora <- run_ora(sig_genes, "human", db = "GO", ont = "BP", universe = res$gene)
 fig_enrich_bar(ora)
 
 # Co-expression network (WGCNA)
@@ -107,24 +184,29 @@ fig_activity_bar(run_activity(res, "human", what = "pathway"))
 fig_gsva_heatmap(run_gsva(vst, gene_sets), meta)
 ```
 
-## Sessions and reports
+Precomputed results for these steps are bundled for the examples of the manual
+pages: see `demo_de()`, `demo_contrasts()` and `demo_wgcna()`.
+
+# Sessions and reports
 
 Bundle the whole analysis state into a single `.rnaflow.rds` file, and export a
-reproducible R script and a self-contained HTML report (no pandoc/Quarto
+reproducible R script and a self-contained HTML report (no pandoc or Quarto
 required):
 
-```{r report, eval = FALSE}
+```{r report, eval = have_deseq2}
 p <- assemble_project(
   "airway_study", organism = "human",
   counts = counts, metadata = meta,
   contrasts = contrast_store_upsert(list(), "Dex vs Control", res))
-save_project(p, "airway_study.rnaflow.rds")
+save_project(p, file.path(tempdir(), "airway_study.rnaflow.rds"))
 
-cat(generate_r_script(p), file = "analysis.R")   # runnable Methods script
-build_report_html(p, "report.html")              # one-file HTML report
+script <- generate_r_script(p)                   # runnable Methods script
+head(strsplit(script, "\n", fixed = TRUE)[[1]], 6)
+report <- build_report_html(p, file.path(tempdir(), "report.html"))
+file.exists(report)
 ```
 
-## Learn more
+# Learn more
 
 Everything above is also available point-and-click in the app:
 
@@ -135,7 +217,7 @@ run_app()
 See the [package website](https://KmBioChemo.github.io/RNAmel/) for the full
 function reference and the README for the feature overview.
 
-## Session information
+# Session information
 
 ```{r session-info}
 sessionInfo()

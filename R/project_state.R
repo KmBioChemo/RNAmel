@@ -95,7 +95,8 @@ load_project <- function(path) {
   # RNAmel releases load with the canonical structure (missing fields take
   # their empty-project defaults rather than being absent).
   defaults <- empty_project(obj$name %||% "untitled")
-  for (k in setdiff(names(defaults), names(obj))) obj[[k]] <- defaults[[k]]
+  missing_fields <- setdiff(names(defaults), names(obj))
+  obj[missing_fields] <- defaults[missing_fields]
   obj
 }
 

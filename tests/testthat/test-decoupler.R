@@ -116,6 +116,6 @@ test_that("fig_activity_bar returns a ggplot for a synthetic activity table", {
     score = c(4, -3, 2.5, -2, 1.5, -1),
     padj = 10^(-c(6, 5, 4, 3, 2, 1)), stringsAsFactors = FALSE)
   p <- fig_activity_bar(act, n = 5)
-  expect_s3_class(p, "ggplot")
+  expect_ggplot(p)
   expect_error(fig_activity_bar(act[0, ]), "No activity")
 })

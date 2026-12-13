@@ -1,3 +1,28 @@
+# RNAmel 0.99.1 (2026-12-13)
+
+Changes made while preparing the Bioconductor review.
+
+## Documentation
+
+- The vignette now uses `BiocStyle`, starts with an Installation section, hides
+  package start-up messages, runs the heatmap, PCA and report steps, interprets
+  the results after each output (known glucocorticoid targets, significant
+  genes, PCA) and compares RNAmel with `pcaExplorer`, `ideal`, `GeneTonic`,
+  `iSEE` and `DEGreport`.
+- `inst/extdata/README.md` documents the origin, builder script and licence of
+  every bundled data file.
+
+## Code
+
+- List-building `for` loops replaced with `lapply()` / `vapply()` in
+  `run_deseq2_all_pairs()`, `build_traits()`, `enrich_modules()`,
+  `contrast_direction_table()` and the project loader; the script generator no
+  longer uses `<<-`.
+- New tests: `run_deseq2()` is checked against a hand-written DESeq2 analysis of
+  the airway data (identical statistics), and shrinkage is verified not to
+  change the Wald statistic, p-value or adjusted p-value.
+- Tests check figures with `ggplot2::is_ggplot()` (ggplot2 4 objects are S7).
+
 # RNAmel 0.99.0 (2026-12-13)
 
 First version prepared for a Bioconductor submission (Bioconductor numbering: new

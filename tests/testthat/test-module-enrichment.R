@@ -11,7 +11,7 @@ fake_combined <- function() {
 }
 
 test_that("fig_module_enrichment returns a ggplot", {
-  expect_s3_class(fig_module_enrichment(fake_combined()), "ggplot")
+  expect_ggplot(fig_module_enrichment(fake_combined()))
   expect_s3_class(fig_module_enrichment(fake_combined(), mode = "publication"),
                   "ggplot")
 })
@@ -54,5 +54,5 @@ test_that("enrich_modules maps each module back to real biology", {
   expect_true("module" %in% colnames(comb))
   expect_gt(nrow(comb), 0)
   expect_setequal(unique(comb$module), c("blue", "brown"))   # both modules enrich
-  expect_s3_class(fig_module_enrichment(comb), "ggplot")
+  expect_ggplot(fig_module_enrichment(comb))
 })

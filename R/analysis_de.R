@@ -233,8 +233,8 @@ run_deseq2_all_pairs <- function(counts, meta, design, design_var = NULL,
     shrink_type <- "normal"
   }
 
-  out <- list()
-  for (pr in utils::combn(lv, 2, simplify = FALSE)) {
+  pairs <- utils::combn(lv, 2, simplify = FALSE)
+  out <- lapply(pairs, function(pr) {
     ref <- pr[1]; trt <- pr[2]              # treated = second, reference = first
     ct  <- c(target, trt, ref)
     res <- DESeq2::results(dds, contrast = ct, alpha = alpha)
@@ -260,8 +260,11 @@ run_deseq2_all_pairs <- function(counts, meta, design, design_var = NULL,
     df <- df[, c("gene", setdiff(colnames(df), "gene"))]; rownames(df) <- NULL
     attr(df, "shrink") <- used
     attr(df, "pair")   <- c(treated = trt, reference = ref)
-    out[[sprintf("%s: %s vs %s", target, trt, ref)]] <- df
-  }
+    df
+  })
+  names(out) <- vapply(pairs, function(pr) {
+    sprintf("%s: %s vs %s", target, pr[2], pr[1])
+  }, character(1))
   out
 }
 

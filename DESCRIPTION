@@ -1,6 +1,6 @@
 Package: RNAmel
 Title: RNA Modular Expression Laboratory (RNAmel): An Integrated R/Shiny Platform for Reproducible Bulk RNA-Seq Analysis and Interpretation
-Version: 0.99.0
+Version: 0.99.1
 Authors@R: c(
     person("Karim", "Matmat", role = c("aut", "cre"),
            email = "karimatmat@gmail.com",
@@ -52,6 +52,7 @@ Imports:
     grid,
     withr
 Suggests:
+    BiocStyle,
     testthat (>= 3.0.0),
     shinytest2,
     chromote,

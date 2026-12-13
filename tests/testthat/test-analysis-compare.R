@@ -77,7 +77,7 @@ test_that("check_contrasts rejects unnamed / duplicate / invalid input", {
 test_that("fig_volcano_grid returns a faceted ggplot", {
   p <- fig_volcano_grid(make_contrasts(), lfc_thr = 1, padj_thr = 0.05,
                         n_label = 2)
-  expect_s3_class(p, "ggplot")
+  expect_ggplot(p)
 })
 
 test_that("fig_lfc_heatmap returns a pheatmap object", {

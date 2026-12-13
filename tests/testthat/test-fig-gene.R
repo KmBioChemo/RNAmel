@@ -13,7 +13,7 @@ test_that("fig_gene_expression builds a ggplot for each style", {
   d <- make_expr()
   for (st in c("raincloud", "beeswarm", "box")) {
     p <- fig_gene_expression(d$m, d$md, gene = "g1", style = st)
-    expect_s3_class(p, "ggplot")
+    expect_ggplot(p)
   }
 })
 
@@ -55,7 +55,7 @@ test_that("fig_contrast_alluvial builds a ggplot", {
   genes <- paste0("g", 1:12)
   cs <- list("c1" = mk_de(genes, up = 1:3, down = 4:5),
              "c2" = mk_de(genes, up = 2:4, down = 6, seed = 5))
-  expect_s3_class(fig_contrast_alluvial(cs), "ggplot")
+  expect_ggplot(fig_contrast_alluvial(cs))
 })
 
 test_that("contrast_direction_table needs >= 2 contrasts", {
