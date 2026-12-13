@@ -10,8 +10,6 @@
   path exists before removing it.
 - `run_activity()` hands decoupleR a table with plain `source`, `target` and
   `mor` columns, which removes a tidyselect deprecation warning.
-- The volcano plot no longer drops rows with a missing adjusted p-value through
-  a `ggplot2` warning: those genes are counted in the subtitle but not drawn.
 
 ## Tests
 
@@ -40,6 +38,8 @@ Changes made while preparing the Bioconductor review.
 - New tests: `run_deseq2()` is checked against a hand-written DESeq2 analysis of
   the airway data (identical statistics), and shrinkage is verified not to
   change the Wald statistic, p-value or adjusted p-value.
+- The volcano plot no longer drops rows with a missing adjusted p-value through
+  a `ggplot2` warning: those genes are counted in the subtitle but not drawn.
 - Tests check figures with `ggplot2::is_ggplot()` (ggplot2 4 objects are S7).
 
 # RNAmel 0.99.0 (2026-12-13)
