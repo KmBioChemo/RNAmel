@@ -1,4 +1,8 @@
-demo_path <- function(f) system.file("extdata", f, package = "RNAmel")
+demo_path <- function(f) {
+  p <- system.file("extdata", f, package = "RNAmel")
+  if (!nzchar(p)) p <- system.file("extdata", paste0(f, ".gz"), package = "RNAmel")
+  p
+}
 
 test_that("bundled demo datasets load and validate", {
   sets <- list(

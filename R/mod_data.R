@@ -78,6 +78,10 @@ mod_data_server <- function(id) {
     load_demo <- function(base, organism) {
       cf <- system.file("extdata", paste0(base, "_counts.csv"),
                         package = "RNAmel")
+      if (!nzchar(cf)) {
+        cf <- system.file("extdata", paste0(base, "_counts.csv.gz"),
+                          package = "RNAmel")
+      }
       mf <- system.file("extdata", paste0(base, "_metadata.csv"),
                         package = "RNAmel")
       if (!nzchar(cf) || !nzchar(mf)) {

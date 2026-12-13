@@ -19,7 +19,7 @@ when you use them, and check the upstream terms before any commercial use.
 - A subset re-exported as a plain counts + metadata CSV for demonstration.
   Regenerate with `dev/make_demo_airway.R`.
 
-### `demo_tcga_*.csv` — TCGA pan-cancer via GSE62944
+### `demo_tcga_*.csv(.gz)` — TCGA pan-cancer via GSE62944
 - **Source:** TCGA RNA-seq reprocessed by Rahman *et al.* 2015, GEO
   accession GSE62944, distributed via the Bioconductor `GSE62944` package.
   Underlying TCGA data are open-access.

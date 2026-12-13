@@ -39,7 +39,9 @@ cts   <- cts[clean & expr, , drop = FALSE]
 
 meta <- data.frame(sample = sn, cancer_type = grp, stringsAsFactors = FALSE)
 counts_df <- data.frame(gene = rownames(cts), cts, check.names = FALSE)
-write.csv(counts_df, "inst/extdata/demo_tcga_counts.csv", row.names = FALSE)
+con <- gzfile("inst/extdata/demo_tcga_counts.csv.gz", "w", compression = 9)
+write.csv(counts_df, con, row.names = FALSE)   # gzip keeps the file under 5 MB
+close(con)
 write.csv(meta,      "inst/extdata/demo_tcga_metadata.csv", row.names = FALSE)
 
 cat(sprintf("Wrote demo_tcga: %d genes x %d samples across %d cancer types\n",

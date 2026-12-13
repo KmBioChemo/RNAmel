@@ -1,0 +1,43 @@
+# Bioconductor pre-submission checks (BiocCheckGitClone + BiocCheck new-package)
+# on the Bioconductor *devel* container. Runs only on the bioc-prep branch or on
+# demand. The container is started by hand on the runner (after freeing disk
+# space) because running the job *inside* the ~5 GB image exhausted the disk.
+name: bioccheck
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [bioc-prep]
+
+permissions: read-all
+
+jobs:
+  bioccheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Pull the Bioconductor devel image
+        run: docker pull bioconductor/bioconductor_docker:devel
+
+      - name: BiocCheck (new package)
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE":/pkg -w /pkg \
+            bioconductor/bioconductor_docker:devel Rscript dev/bioccheck.R
+
+      - name: Report
+        if: always()
+        run: |
+          {
+            echo '## BiocCheck on Bioconductor devel'
+            echo
+            echo '```'
+            tail -n 500 bioccheck-report.txt 2>/dev/null || echo "(no report written)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

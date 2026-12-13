@@ -41,9 +41,15 @@ collapse_counts_by_gene <- function(df, method = c("sum", "max")) {
   out
 }
 
+# File extension, ignoring a trailing ".gz" (so "counts.csv.gz" is read as csv).
+.file_ext <- function(path) {
+  tolower(tools::file_ext(sub("\\.gz$", "", path, ignore.case = TRUE)))
+}
+
 #' Read a counts matrix from a file
 #'
-#' Supports CSV, TSV, TXT, XLSX, XLS. The first column is treated as the
+#' Supports CSV, TSV, TXT (optionally gzip-compressed, e.g. `counts.csv.gz`),
+#' XLSX, XLS. The first column is treated as the
 #' gene ID and set as rownames; remaining columns must be samples.
 #'
 #' @param path path to the file
@@ -64,7 +70,7 @@ read_counts <- function(path, ext = NULL, validate = TRUE,
   if (!file.exists(path)) {
     stop("File not found: ", path, call. = FALSE)
   }
-  if (is.null(ext)) ext <- tolower(tools::file_ext(path))
+  if (is.null(ext)) ext <- .file_ext(path)
 
   df <- switch(
     ext,
@@ -130,7 +136,7 @@ read_metadata <- function(path, ext = NULL, validate = TRUE,
   if (!file.exists(path)) {
     stop("File not found: ", path, call. = FALSE)
   }
-  if (is.null(ext)) ext <- tolower(tools::file_ext(path))
+  if (is.null(ext)) ext <- .file_ext(path)
   df <- switch(
     ext,
     "csv" = utils::read.csv(path, stringsAsFactors = FALSE, check.names = FALSE),
@@ -157,7 +163,7 @@ read_metadata <- function(path, ext = NULL, validate = TRUE,
 #' @export
 read_de_results <- function(path, ext = NULL) {
   if (!file.exists(path)) stop("File not found: ", path, call. = FALSE)
-  if (is.null(ext)) ext <- tolower(tools::file_ext(path))
+  if (is.null(ext)) ext <- .file_ext(path)
   df <- switch(
     ext,
     "csv" = utils::read.csv(path, stringsAsFactors = FALSE),

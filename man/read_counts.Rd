@@ -30,6 +30,7 @@ merged, the number of collapsed gene IDs is attached as \code{attr(x, "n_collaps
 a numeric matrix (genes x samples)
 }
 \description{
-Supports CSV, TSV, TXT, XLSX, XLS. The first column is treated as the
+Supports CSV, TSV, TXT (optionally gzip-compressed, e.g. \code{counts.csv.gz}),
+XLSX, XLS. The first column is treated as the
 gene ID and set as rownames; remaining columns must be samples.
 }
