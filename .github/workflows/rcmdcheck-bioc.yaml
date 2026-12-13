@@ -1,0 +1,55 @@
+# Full R CMD check (examples incl. \donttest, vignette build, tests) on the
+# Bioconductor *devel* container -- what the Bioconductor build system runs
+# after BiocCheck. Only on the bioc-prep branch or on demand. Same trick as
+# bioccheck.yaml: the container is started by hand after freeing disk space.
+name: rcmdcheck-bioc
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [bioc-prep]
+
+permissions: read-all
+
+jobs:
+  rcmdcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Pull the Bioconductor devel image
+        run: docker pull bioconductor/bioconductor_docker:devel
+
+      - name: R CMD check (full)
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE":/pkg -w /pkg \
+            bioconductor/bioconductor_docker:devel Rscript dev/rcmdcheck.R
+
+      - name: Report
+        if: always()
+        run: |
+          {
+            echo '## R CMD check on Bioconductor devel'
+            echo
+            echo '```'
+            tail -n 400 rcmdcheck-report.txt 2>/dev/null || echo "(no report written)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the check output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RNAmel.Rcheck
+          path: |
+            rcmdcheck-report.txt
+            RNAmel.Rcheck/00check.log
+            RNAmel.Rcheck/00install.out
+            RNAmel.Rcheck/tests
+          if-no-files-found: ignore
