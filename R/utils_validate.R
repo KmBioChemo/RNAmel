@@ -142,13 +142,26 @@ validate_metadata <- function(metadata, counts_samples = NULL) {
   invisible(metadata)
 }
 
+# Elementwise text-to-number conversion that returns NA (no warning) for
+# anything that is not a plain number. Numeric input is returned unchanged.
+parse_numeric <- function(x) {
+  if (is.numeric(x)) return(as.numeric(x))
+  chr <- trimws(as.character(x))
+  pattern <- paste0("^[-+]?([0-9]+\\.?[0-9]*|\\.[0-9]+)([eE][-+]?[0-9]+)?$",
+                    "|^[-+]?(Inf|inf|NaN)$")
+  out <- rep(NA_real_, length(chr))
+  ok <- !is.na(chr) & grepl(pattern, chr)
+  out[ok] <- as.numeric(chr[ok])
+  out
+}
+
 # Coerce a column to numeric, erroring if the coercion silently turns real
 # (non-blank, non-"NA") values into NA -- e.g. a stray text cell in an uploaded
 # DE table. Numeric input is returned unchanged.
 coerce_numeric_col <- function(x, col) {
   if (is.numeric(x)) return(x)
   chr <- trimws(as.character(x))
-  num <- suppressWarnings(as.numeric(chr))
+  num <- parse_numeric(chr)
   introduced <- is.na(num) & !is.na(chr) & nzchar(chr) & toupper(chr) != "NA"
   if (any(introduced)) {
     bad <- unique(chr[introduced])

@@ -42,6 +42,22 @@ organism_info <- function(organism) {
   ORGANISM_TABLE[[key]]
 }
 
+# AnnotationDbi::mapIds() with multiVals = "first" always reports how the keys
+# mapped ("'select()' returned 1:1 mapping between keys and columns"). That
+# message is expected here, so mute it and nothing else: any other message or
+# warning still reaches the user.
+map_ids_first <- function(orgdb, keys, column, keytype) {
+  withCallingHandlers(
+    AnnotationDbi::mapIds(orgdb, keys = keys, column = column,
+                          keytype = keytype, multiVals = "first"),
+    message = function(m) {
+      if (grepl("mapping between keys and columns", conditionMessage(m),
+                fixed = TRUE)) {
+        invokeRestart("muffleMessage")
+      }
+    })
+}
+
 #' Get the OrgDb annotation object for an organism
 #'
 #' @param organism one of "human", "mouse", "rat"
@@ -80,10 +96,7 @@ symbols_to_entrez <- function(symbols, organism, quiet = FALSE) {
   orgdb <- get_orgdb(organism)
   # mapIds() errors when *none* of the keys are valid; treat that as "no match".
   mapped <- tryCatch(
-    suppressMessages(suppressWarnings(
-      AnnotationDbi::mapIds(orgdb, keys = symbols, column = "ENTREZID",
-                            keytype = "SYMBOL", multiVals = "first")
-    )),
+    map_ids_first(orgdb, symbols, column = "ENTREZID", keytype = "SYMBOL"),
     error = function(e) stats::setNames(rep(NA_character_, length(symbols)), symbols)
   )
   mapped <- mapped[!is.na(mapped)]
@@ -134,9 +147,7 @@ ids_to_symbols <- function(ids, organism) {
   keytype <- if (type == "ensembl") "ENSEMBL" else "ENTREZID"
   keys <- if (type == "ensembl") sub("\\..*$", "", raw) else raw
   sym <- tryCatch(
-    suppressMessages(suppressWarnings(AnnotationDbi::mapIds(
-      orgdb, keys = keys, column = "SYMBOL", keytype = keytype,
-      multiVals = "first"))),
+    map_ids_first(orgdb, keys, column = "SYMBOL", keytype = keytype),
     error = function(e) rep(NA_character_, length(keys)))
   out <- stats::setNames(unname(sym), raw)
   out[!is.na(out) & nzchar(out)]
@@ -164,9 +175,7 @@ map_de_to_symbols <- function(res, organism) {
   keys <- if (type == "ensembl") sub("\\..*$", "", as.character(res$gene))
           else as.character(res$gene)
   sym <- tryCatch(
-    suppressMessages(suppressWarnings(AnnotationDbi::mapIds(
-      orgdb, keys = keys, column = "SYMBOL", keytype = keytype,
-      multiVals = "first"))),
+    map_ids_first(orgdb, keys, column = "SYMBOL", keytype = keytype),
     error = function(e) rep(NA_character_, length(keys)))
   res$gene <- unname(sym)
   res <- res[!is.na(res$gene) & nzchar(res$gene), , drop = FALSE]

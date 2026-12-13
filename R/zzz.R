@@ -18,6 +18,8 @@ NULL
 }
 
 .onUnload <- function(libpath) {
-  suppressWarnings(try(shiny::removeResourcePath("rnaflow"), silent = TRUE))
+  if ("rnaflow" %in% names(shiny::resourcePaths())) {
+    shiny::removeResourcePath("rnaflow")
+  }
   invisible()
 }

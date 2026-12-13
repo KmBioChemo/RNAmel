@@ -200,10 +200,15 @@ run_activity <- function(de, network, method = c("ulm", "mlm"),
   if (any(dup)) {
     network <- network[!dup, , drop = FALSE]
   }
+  # decoupleR selects its columns with tidyselect; passing the weight column
+  # through a variable triggers a deprecation warning, so hand it a table whose
+  # columns are literally source / target / mor.
+  network <- data.frame(source = network$source, target = network$target,
+                        mor = network[[mor_col]], stringsAsFactors = FALSE)
   mat <- activity_input(de, by = by)
   fun <- if (method == "ulm") decoupleR::run_ulm else decoupleR::run_mlm
   res <- fun(mat = mat, network = network, .source = "source",
-             .target = "target", .mor = mor_col, minsize = min_size)
+             .target = "target", .mor = "mor", minsize = min_size)
   res <- as.data.frame(res)
   if ("statistic" %in% colnames(res)) {
     res <- res[res$statistic == method, , drop = FALSE]

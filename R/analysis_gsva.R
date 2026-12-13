@@ -72,7 +72,7 @@ run_gsva <- function(counts_mat, gene_sets, method = c("gsva", "ssgsea"),
   } else {
     GSVA::ssgseaParam(expr, gene_sets, minSize = min_size, maxSize = max_size)
   }
-  es <- suppressWarnings(GSVA::gsva(par, verbose = FALSE))
+  es <- GSVA::gsva(par, verbose = FALSE)
   es <- as.matrix(es)
   if (nrow(es) == 0) {
     stop("No gene set passed the size filters against this matrix ",

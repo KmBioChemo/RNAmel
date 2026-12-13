@@ -24,7 +24,7 @@ collapse_counts_by_gene <- function(df, method = c("sum", "max")) {
   method <- match.arg(method)
   ids  <- as.character(df[[1]])
   vals <- df[, -1, drop = FALSE]
-  vals[] <- lapply(vals, function(x) suppressWarnings(as.numeric(x)))
+  vals[] <- lapply(vals, parse_numeric)
   m <- as.matrix(vals)
   if (method == "sum") {
     agg <- rowsum(m, group = ids, reorder = TRUE)

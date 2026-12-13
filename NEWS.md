@@ -1,3 +1,22 @@
+# RNAmel 0.99.2 (2026-12-13)
+
+## Code
+
+- Warnings are no longer muted wholesale. `suppressWarnings()` calls were
+  removed: text-to-number conversion now uses a small helper that returns `NA`
+  without a warning, the annotation lookups hide only the expected
+  "returned 1:1 mapping" message of `AnnotationDbi::mapIds()`, GSVA/ssGSEA
+  warnings reach the user, and the unload hook checks whether the resource
+  path exists before removing it.
+- `run_activity()` hands decoupleR a table with plain `source`, `target` and
+  `mor` columns, which removes a tidyselect deprecation warning.
+- The volcano plot no longer drops rows with a missing adjusted p-value through
+  a `ggplot2` warning: those genes are counted in the subtitle but not drawn.
+
+## Tests
+
+- Tests for the number parsing helper.
+
 # RNAmel 0.99.1 (2026-12-13)
 
 Changes made while preparing the Bioconductor review.
